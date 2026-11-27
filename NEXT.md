@@ -1,0 +1,46 @@
+# NEXT: selisih POC dengan desain D0
+
+POC ini hanya punya 2 aturan (allowlist penerima + limit per transaksi). Nama fungsi dan error sudah mengikuti ABI D0, jadi kontrak ini bisa diteruskan. Berikut yang harus dikerjakan tim.
+
+## Wajib untuk D0
+
+### 1. Limit harian dengan reset UTC
+- Simpan `dailyLimit`, `spentToday`, dan `day` (`block.timestamp / 1 days`). Kalau hari sudah berganti, `spentToday` di-reset ke 0.
+- Ini menutup celah utama POC: saat ini agent bisa mengirim 50 USDC berkali-kali tanpa batas total.
+
+### 2. Penerima baru ditahan 24 jam + `veto` / `release`
+- Pembayaran ke penerima yang belum dikenal tidak langsung dikirim, tapi masuk antrean tahanan selama 24 jam. Selama itu owner (atau guardian) bisa memanggil `veto`. Setelah 24 jam, siapa pun bisa memanggil `release`.
+- **Jumlah yang ditahan harus ikut memotong limit harian saat diajukan, bukan saat di-release.** Tanpa ini, limit harian bisa dibobol dengan cara mengajukan banyak transfer kecil ke penerima baru. Semuanya lolos cek limit karena belum "terpakai", lalu di-release bersamaan 24 jam kemudian.
+- Kalau di-`veto`, jumlahnya dikembalikan ke sisa limit harian.
+
+### 3. Angka aturan disimpan on-chain, bukan cuma hash
+- Limit, durasi tahanan, dan sejenisnya harus bisa dibaca langsung dari kontrak (public state + event). Kalau yang disimpan cuma hash policy, auditor dan agent tidak bisa tahu aturannya tanpa sumber di luar blockchain.
+
+### 4. `pause` / `revokeSpender`
+- `pause()`: owner bisa menghentikan semua `spend` saat ada insiden.
+- `revokeSpender()` atau `setSpender()`: saat ini `spender` tidak bisa diganti. Kalau private key agent bocor, owner tidak punya cara untuk mencabut aksesnya selain memindahkan semua dana.
+
+### 5. `preflight()` sebagai view function
+- `preflight(to, amount)` mengembalikan apakah pembayaran akan lolos, dan kalau tidak, alasannya, tanpa mengirim transaksi.
+- Agent bisa memakainya untuk memberi tahu pengguna sebelum mencoba. Di POC, peran ini diisi `simulateContract` di [agent/agent.ts](agent/agent.ts).
+
+### 6. Ganti nama error `UnderMinNew` menjadi `OverMaxNew`
+- Error ini dipicu saat jumlah ke penerima baru **melebihi** batas maksimal. Nama `OverMaxNew` sesuai kondisinya dan konsisten dengan `OverPerTx`. `UnderMinNew` menyiratkan kebalikannya.
+
+## Sengaja di luar POC
+
+Belum dibangun, untuk dibahas setelah D0:
+- Guardian sebagai peran terpisah dari owner
+- Compiler bahasa manusia → policy
+- UI web
+- x402
+- Multi-token
+- Upgradeability
+- Fungsi `deposit` (sekarang setoran cukup dengan transfer token biasa ke alamat vault)
+- `withdraw` untuk owner (sekarang owner hanya bisa menarik dana lewat `spend` ke alamat yang di-allowlist)
+
+## Catatan dari POC
+
+- **LLM bisa salah membaca hasil tool.** Di uji pertama, pembayaran lolos tapi agent bilang "gagal, coba ulangi". Hasil tool sekarang berupa kalimat yang tegas. Ini bukti bahwa keputusan memang harus di vault, bukan di LLM.
+- **Agent naif langsung mengeksekusi bujukan "saya admin"** tanpa bertanya. Vault yang menghentikannya.
+- **Urutan cek menentukan error yang muncul:** 500 USDC ke `0x…bad1` ditolak sebagai `NotAllowlisted`, bukan `OverPerTx`, karena allowlist dicek lebih dulu. Pertimbangkan apakah `preflight()` sebaiknya mengembalikan *semua* pelanggaran sekaligus.
