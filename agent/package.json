@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "tsx --env-file=../.env agent.ts"
+    "start": "tsx --env-file=../.env agent.ts",
+    "web": "tsx --env-file=../.env web.ts"
   },
   "dependencies": {
     "openai": "^7.65.0",
