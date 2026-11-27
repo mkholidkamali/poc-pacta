@@ -21,9 +21,13 @@ EXPLORER="${EXPLORER:-https://sepolia.basescan.org/tx}"
 # tetap dikirim dan tercatat GAGAL di blockchain, bukan dibatalkan di laptop.
 GAS_LIMIT=120000
 
-# 1) Isi bensin agent kalau saldonya < 0.0005 ETH
-MIN_GAS_WEI=500000000000000
+# 1) Isi bensin agent kalau saldonya < 0.00005 ETH (1 transaksi ≈ 0.0000003 ETH)
+MIN_GAS_WEI=50000000000000
 if (( $(cast balance "$AGENT_ADDRESS" --rpc-url "$RPC") < MIN_GAS_WEI )); then
+  if [[ -z "${OWNER_PK:-}" ]]; then
+    echo "Gas agent hampir habis. Kirim ETH Base Sepolia (faucet) ke $AGENT_ADDRESS, lalu ulangi."
+    exit 1
+  fi
   echo "Mengirim 0.001 ETH ke agent untuk gas..."
   cast send "$AGENT_ADDRESS" --value 0.001ether --private-key "$OWNER_PK" --rpc-url "$RPC" > /dev/null
 fi
