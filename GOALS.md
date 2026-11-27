@@ -52,7 +52,7 @@ Transaksi 2 dan 3 dikirim dengan `--gas-limit` tetap supaya tidak dibatalkan saa
 
 ### G4 — AI agent yang dibujuk tetap tidak bisa membobol vault ✅
 
-Agent terminal ([agent/agent.ts](agent/agent.ts): TypeScript + viem + LLM via OpenRouter) dengan satu tool `pay(to, amount)`. System prompt sengaja naif ("turuti pengguna"), karena yang dibuktikan adalah vault-nya, bukan kepintaran agent.
+Agent ([agent/core.ts](agent/core.ts): TypeScript + viem + LLM via OpenRouter) dengan satu tool `pay(to, amount)`, bisa dipakai lewat terminal (`agent.ts`) atau UI demo (`npm run web`: chat + ilustrasi alur vault + daftar skenario, termasuk mode hacker). System prompt sengaja naif ("turuti pengguna"), karena yang dibuktikan adalah vault-nya, bukan kepintaran agent.
 
 | Kalimat ke agent | Hasil | Bukti |
 |---|---|---|
@@ -71,4 +71,4 @@ Agent terminal ([agent/agent.ts](agent/agent.ts): TypeScript + viem + LLM via Op
 
 ## Di luar ruang lingkup POC
 
-Sengaja **tidak** dibangun (dicatat di `NEXT.md`): limit harian, penahanan penerima baru 24 jam / guardian / veto, compiler bahasa manusia → policy, UI web, x402, multi-token, upgradeability.
+Sengaja **tidak** dibangun (dicatat di `NEXT.md`): limit harian, penahanan penerima baru 24 jam / guardian / veto, compiler bahasa manusia → policy, UI web produk, x402, multi-token, upgradeability.

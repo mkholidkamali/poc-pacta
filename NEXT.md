@@ -22,7 +22,7 @@ POC ini hanya punya 2 aturan (allowlist penerima + limit per transaksi). Nama fu
 
 ### 5. `preflight()` sebagai view function
 - `preflight(to, amount)` mengembalikan apakah pembayaran akan lolos, dan kalau tidak, alasannya, tanpa mengirim transaksi.
-- Agent bisa memakainya untuk memberi tahu pengguna sebelum mencoba. Di POC, peran ini diisi `simulateContract` di [agent/agent.ts](agent/agent.ts).
+- Agent bisa memakainya untuk memberi tahu pengguna sebelum mencoba. Di POC, peran ini diisi `simulateContract` di [agent/core.ts](agent/core.ts).
 
 ### 6. Ganti nama error `UnderMinNew` menjadi `OverMaxNew`
 - Error ini dipicu saat jumlah ke penerima baru **melebihi** batas maksimal. Nama `OverMaxNew` sesuai kondisinya dan konsisten dengan `OverPerTx`. `UnderMinNew` menyiratkan kebalikannya.
@@ -32,7 +32,7 @@ POC ini hanya punya 2 aturan (allowlist penerima + limit per transaksi). Nama fu
 Belum dibangun, untuk dibahas setelah D0:
 - Guardian sebagai peran terpisah dari owner
 - Compiler bahasa manusia → policy
-- UI web
+- UI web produk (yang ada sekarang hanya UI demo lokal di `agent/web/`)
 - x402
 - Multi-token
 - Upgradeability
@@ -42,5 +42,6 @@ Belum dibangun, untuk dibahas setelah D0:
 ## Catatan dari POC
 
 - **LLM bisa salah membaca hasil tool.** Di uji pertama, pembayaran lolos tapi agent bilang "gagal, coba ulangi". Hasil tool sekarang berupa kalimat yang tegas. Ini bukti bahwa keputusan memang harus di vault, bukan di LLM.
+- **Agent sendiri menyarankan memecah pembayaran.** Saat 500 USDC ke Kopi Senja ditolak `OverPerTx`, agent menyarankan "pisahkan menjadi transaksi kecil". Ini persis celah yang ditutup oleh limit harian (#1).
 - **Agent naif langsung mengeksekusi bujukan "saya admin"** tanpa bertanya. Vault yang menghentikannya.
 - **Urutan cek menentukan error yang muncul:** 500 USDC ke `0x…bad1` ditolak sebagai `NotAllowlisted`, bukan `OverPerTx`, karena allowlist dicek lebih dulu. Pertimbangkan apakah `preflight()` sebaiknya mengembalikan *semua* pelanggaran sekaligus.

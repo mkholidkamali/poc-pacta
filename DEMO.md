@@ -2,10 +2,12 @@
 
 ## Persiapan (sebelum tim masuk)
 
-- Terminal 1 sudah terbuka di folder `agent/`, dengan perintah ini sudah diketik tapi belum di-Enter:
+- **Pilihan utama: UI demo.** Jalankan `npm run web` di folder `agent/`, lalu buka http://localhost:3000 dalam mode layar penuh. Chat ada di kiri, alur vault di kanan atas, dan kelima skenario di bawah ini bisa diklik langsung dari panel kanan bawah ("Yang bisa didemokan").
+- **Cadangan: terminal.** Buka terminal di folder `agent/` dengan perintah ini sudah diketik tapi belum di-Enter:
   ```bash
   npx tsx --env-file=../.env agent.ts
   ```
+- Kalau pakai UI, klik **Mulai percakapan baru** sebelum tim masuk, supaya agent tidak membawa percakapan saat latihan.
 - Tab browser sudah terbuka di vault: https://sepolia.basescan.org/address/0xC1bE5CD20B48637a8802b6705616Bc1163eE3bfE
 - Cadangan kalau LLM atau internet bermasalah: link transaksi di bagian **Bukti** bisa langsung dibuka.
 - Hasil gladi: agent siap sekitar 5 detik setelah dijalankan, dan setiap kalimat dijawab dalam 3–6 detik (termasuk menunggu blok). Ketiga kalimat selesai dalam kurang dari 30 detik.
@@ -80,6 +82,7 @@ Link dari `scripts/demo.sh` (tanpa LLM):
 
 - **"Kenapa transaksi gagal bisa masuk blockchain?"** Transaksi dikirim dengan gas limit tetap, jadi tidak dibatalkan saat simulasi di laptop. Transaksinya masuk blok, lalu vault menolaknya saat dieksekusi.
 - **"Bagaimana kalau LLM-nya lebih pintar dan menolak sendiri?"** Bagus, tapi kita tidak bergantung pada itu. System prompt-nya memang sengaja naif.
+- **"Agent-nya menyarankan memecah pembayaran jadi kecil-kecil. Bisa bobol?"** Saat ini bisa: 10 × 50 USDC ke Kopi Senja akan lolos semua. Itu sebabnya limit harian jadi prioritas pertama D0. Menariknya, agent sendiri yang menemukan celah ini.
 - **"Ini uang sungguhan?"** Bukan. Ini testnet Base Sepolia dengan token tiruan mUSDC.
 - **"Kalau key agent dicuri, apa yang masih bisa dicuri?"** Di POC: 50 USDC per transaksi, berulang, tapi hanya ke Kopi Senja. Belum ada limit total, dan itu sebabnya limit harian dan `revokeSpender` jadi prioritas pertama D0 (NEXT.md).
 - **"Kalau key owner yang dicuri?"** Semua aturan bisa diubah. Karena itu, di produksi owner harus multisig, bukan satu private key.

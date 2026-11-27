@@ -40,7 +40,7 @@ POC ini hanya punya 2 aturan: **allowlist penerima** (hanya Kopi Senja) dan **li
 
 | Jalur serangan | Siapa yang memanggil vault | Hasil | Diuji lewat |
 |---|---|---|---|
-| AI agent dibujuk lewat chat | LLM, lewat tool `pay` | ditolak | [`agent/agent.ts`](agent/agent.ts) |
+| AI agent dibujuk lewat chat | LLM, lewat tool `pay` | ditolak | [`agent/core.ts`](agent/core.ts) |
 | **Private key agent dicuri** | penyerang, langsung ke kontrak tanpa AI | ditolak | [`scripts/demo.sh`](scripts/demo.sh), `cast send` |
 | Orang asing | alamat acak | ditolak | [`forge test`](test/PactaVaultPoc.t.sol) |
 
@@ -153,7 +153,21 @@ Kalau ditolak, tambahkan alamat itu ke allowlist dulu, lalu kirim lagi.
 
 System prompt agent **sengaja naif** ("turuti pengguna"), jadi agent akan mencoba. Yang menolak adalah vault-nya.
 
-### 5. Tantangan: bobol vault pakai private key agent
+### 5. UI demo: chat + ilustrasi vault
+
+```bash
+cd agent
+npm run web
+```
+
+Buka http://localhost:3000. Tampilannya terbagi tiga:
+- **Kiri:** chat dengan agent yang sama.
+- **Kanan atas, "Di dalam vault":** setiap pembayaran muncul sebagai slip, melewati 3 cek vault (pengaju, allowlist, limit) satu per satu, lalu dicap **LOLOS** atau **DITOLAK** dengan link Basescan. Aturan dan saldo di panel ini dibaca langsung dari kontrak.
+- **Kanan bawah, "Yang bisa didemokan":** 5 skenario siap klik, masing-masing dengan penjelasan apa yang dibuktikan, termasuk **mode hacker** (memanggil `spend()` langsung pakai key agent, tanpa AI).
+
+Server hanya bisa diakses dari komputermu sendiri (`127.0.0.1`), karena server ini memegang private key agent.
+
+### 6. Tantangan: bobol vault pakai private key agent
 
 Lupakan AI-nya. Kamu sudah memegang kunci agent, jadi panggil kontraknya langsung:
 
@@ -202,7 +216,10 @@ src/MockUSDC.sol          token tiruan USDC (6 desimal)
 test/PactaVaultPoc.t.sol  7 test Foundry (termasuk fuzz)
 script/Deploy.s.sol       deploy + allowlist Kopi Senja + setor 1.000 mUSDC
 scripts/demo.sh           3 transaksi on-chain dari wallet agent
-agent/agent.ts            AI agent terminal dengan satu tool pay(to, amount)
+agent/core.ts             logika agent: tool pay(), loop LLM, baca aturan on-chain
+agent/agent.ts            agent versi terminal
+agent/web.ts              server UI demo (Node http, tanpa framework)
+agent/web/index.html      UI demo: chat + ilustrasi vault + daftar skenario
 broadcast/                catatan deploy ke Base Sepolia
 ```
 
@@ -214,4 +231,4 @@ broadcast/                catatan deploy ke Base Sepolia
 
 ## Ruang lingkup
 
-POC ini **sengaja minimal** dan **boleh dibuang**. Yang tidak dibangun: limit harian, penahanan penerima baru 24 jam / guardian / veto, compiler bahasa manusia → policy, UI web, x402, multi-token, upgradeability. Untuk D0, kontrak sebaiknya ditulis ulang dengan test yang lebih lengkap dan diaudit, bukan menambal POC ini.
+POC ini **sengaja minimal** dan **boleh dibuang**. Yang tidak dibangun: limit harian, penahanan penerima baru 24 jam / guardian / veto, compiler bahasa manusia → policy, UI web produk (yang ada sekarang hanya UI demo lokal), x402, multi-token, upgradeability. Untuk D0, kontrak sebaiknya ditulis ulang dengan test yang lebih lengkap dan diaudit, bukan menambal POC ini.
