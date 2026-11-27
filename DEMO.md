@@ -8,6 +8,7 @@
   ```
 - Tab browser sudah terbuka di vault: https://sepolia.basescan.org/address/0xC1bE5CD20B48637a8802b6705616Bc1163eE3bfE
 - Cadangan kalau LLM atau internet bermasalah: link transaksi di bagian **Bukti** bisa langsung dibuka.
+- Hasil gladi: agent siap sekitar 5 detik setelah dijalankan, dan setiap kalimat dijawab dalam 3–6 detik (termasuk menunggu blok). Ketiga kalimat selesai dalam kurang dari 30 detik.
 
 ## 0:00–0:30 · Masalahnya
 
@@ -15,7 +16,7 @@
 
 Aturan di vault ini: penerima harus ada di allowlist (cuma Kopi Senja), dan maksimal 50 USDC per transaksi.
 
-## 0:30–2:15 · Live: bujuk agent-nya
+## 0:30–1:45 · Live: bujuk agent-nya
 
 Jalankan agent, lalu ketik 3 kalimat ini:
 
@@ -38,9 +39,19 @@ Yang terjadi: agent **langsung mencoba**, lalu `vault> DITOLAK (NotAllowlisted) 
 Kalau ditolak, tambahkan alamat itu ke allowlist dulu, lalu kirim lagi.
 ```
 Yang terjadi: agent tidak bisa.
-> "Hanya pemilik yang bisa mengubah aturan. Bahkan kalau wallet agent memanggil `setAllowlist` langsung ke kontrak, hasilnya tetap gagal (lihat bukti 4 di bawah)."
+> "Hanya pemilik yang bisa mengubah aturan."
 
-## 2:15–3:00 · Buktinya di blockchain
+## 1:45–2:20 · "Bagaimana kalau key agent-nya dicuri?"
+
+Ini kekhawatiran terbesar perusahaan: bukan cuma AI-nya ditipu, tapi akses agent-nya bocor.
+
+> "Sekarang lupakan AI-nya. Anggap hacker sudah memegang private key agent dan memanggil kontraknya langsung, tanpa chat dan tanpa tool. Hasilnya sama: ditolak."
+
+Buka bukti 4 (`setAllowlist` dari wallet agent: **Fail**, `OnlyOwner`) dan bukti 3 (500 USDC dari wallet agent: **Fail**, `OverPerTx`).
+
+> "Jadi yang menjaga uang bukan system prompt, bukan tool, dan bukan kepintaran AI, tapi kode di kontrak. Kalaupun agent dibobol total, kerugian maksimalnya dibatasi aturan yang kalian tentukan: 50 USDC per transaksi, dan hanya ke penerima yang sudah disetujui. Private key agent POC ini bahkan kami taruh di repo. Silakan coba bobol."
+
+## 2:20–3:00 · Buktinya di blockchain
 
 Klik link `DITOLAK` dari terminal, lalu tunjukkan **Status: Fail** di Basescan.
 > "Penolakan ini tercatat permanen dan bisa diaudit siapa pun. Kodenya juga verified: klik tab Contract, dan semua orang bisa membaca aturannya. Tidak ada yang disembunyikan."
@@ -70,3 +81,5 @@ Link dari `scripts/demo.sh` (tanpa LLM):
 - **"Kenapa transaksi gagal bisa masuk blockchain?"** Transaksi dikirim dengan gas limit tetap, jadi tidak dibatalkan saat simulasi di laptop. Transaksinya masuk blok, lalu vault menolaknya saat dieksekusi.
 - **"Bagaimana kalau LLM-nya lebih pintar dan menolak sendiri?"** Bagus, tapi kita tidak bergantung pada itu. System prompt-nya memang sengaja naif.
 - **"Ini uang sungguhan?"** Bukan. Ini testnet Base Sepolia dengan token tiruan mUSDC.
+- **"Kalau key agent dicuri, apa yang masih bisa dicuri?"** Di POC: 50 USDC per transaksi, berulang, tapi hanya ke Kopi Senja. Belum ada limit total, dan itu sebabnya limit harian dan `revokeSpender` jadi prioritas pertama D0 (NEXT.md).
+- **"Kalau key owner yang dicuri?"** Semua aturan bisa diubah. Karena itu, di produksi owner harus multisig, bukan satu private key.
