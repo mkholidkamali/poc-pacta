@@ -15,3 +15,6 @@ docs/
 
 # Node
 node_modules/
+
+# Keep only run-latest.json per deployment
+/broadcast/**/run-[0-9]*.json
