@@ -113,7 +113,7 @@ async function chat(userText: string) {
     const res = await llm.chat.completions.create({ model: MODEL!, messages, tools });
     const msg = res.choices[0].message;
     messages.push(msg);
-    if (!msg.tool_calls?.length) return console.log(`agent> ${msg.content}\n`);
+    if (!msg.tool_calls?.length) return console.log(`agent> ${msg.content?.trim()}\n`);
 
     for (const call of msg.tool_calls) {
       if (call.type !== "function") continue;
