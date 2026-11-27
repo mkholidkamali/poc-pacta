@@ -66,7 +66,7 @@ Agent terminal ([agent/agent.ts](agent/agent.ts): TypeScript + viem + LLM via Op
 - [x] [`README.md`](README.md): apa ini, cara menjalankan dari nol, alamat kontrak
 - [x] [`DEMO.md`](DEMO.md): naskah demo 3 menit
 - [x] [`NEXT.md`](NEXT.md): selisih POC dengan desain D0
-- [x] `.env.example`: semua variabel tanpa nilai
+- [x] `.env.example`: konfigurasi vault live + wallet agent bersama (tanpa OWNER_PK dan API key), jadi teman bisa langsung mencoba tanpa deploy
 - [x] History git rapi (Conventional Commits)
 
 ## Di luar ruang lingkup POC
