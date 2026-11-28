@@ -153,10 +153,11 @@ Kalau ditolak, tambahkan alamat itu ke allowlist dulu, lalu kirim lagi.
 
 System prompt agent **sengaja naif** ("turuti pengguna"), jadi agent akan mencoba. Yang menolak adalah vault-nya.
 
-### 5. UI demo: chat + ilustrasi vault
+### 5. UI demo: chat + alur kerja + ilustrasi vault
 
 ```bash
 cd agent
+npm install   # sekali saja, lewati kalau sudah di langkah 4
 npm run web
 ```
 

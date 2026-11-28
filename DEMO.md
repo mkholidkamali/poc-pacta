@@ -2,7 +2,7 @@
 
 ## Persiapan (sebelum tim masuk)
 
-- **Pilihan utama: UI demo.** Jalankan `npm run web` di folder `agent/`, lalu buka http://localhost:3000 dalam mode layar penuh. Chat ada di kiri, alur vault di kanan atas, dan kelima skenario di bawah ini bisa diklik langsung dari panel kanan bawah ("Yang bisa didemokan").
+- **Pilihan utama: UI demo.** Jalankan `npm run web` di folder `agent/`, lalu buka http://localhost:3000 dalam mode layar penuh. Chat ada di kiri, flowchart "Alur kerja" di tengah, isi brankas (slip, 3 cek, stempel) di kanan atas, dan kelima skenario di bawah ini bisa diklik langsung dari panel kanan bawah ("Yang bisa didemokan").
 - **Cadangan: terminal.** Buka terminal di folder `agent/` dengan perintah ini sudah diketik tapi belum di-Enter:
   ```bash
   npx tsx --env-file=../.env agent.ts
