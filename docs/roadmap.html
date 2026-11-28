@@ -102,15 +102,30 @@
   .hero .kicker { margin-bottom: 18px; display: inline-flex; }
   .stage { position: relative; height: 420px; }
   .float { position: absolute; will-change: transform; }
-  .f-slip { left: 6%; top: 40px; width: 300px; padding: 16px; rotate: -3deg; }
-  .f-slip dl { margin: 8px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; font-size: 15px; }
-  .f-slip dt { color: var(--mute); }
-  .f-slip dd { margin: 0; font-weight: 600; }
-  .f-stamp { right: 4%; top: 170px; font: 800 42px/1 var(--display); color: var(--red); border: 5px solid var(--red); border-radius: 10px; padding: 6px 16px; background: rgba(255, 255, 255, .85); rotate: -10deg; letter-spacing: .02em; }
-  .f-chip { left: 0; bottom: 40px; padding: 10px 14px; font: 500 14px var(--mono); rotate: 2deg; }
-  .f-chip b { color: var(--green); }
-  .f-coin { right: 14%; top: 10px; width: 86px; height: 86px; border-radius: 50%; background: var(--yellow); border: 2.5px solid var(--ink); box-shadow: var(--shadow-sm); display: grid; place-items: center; font: 800 18px var(--display); }
-  .f-dot { right: 2%; bottom: 20px; width: 120px; height: 120px; border-radius: 50%; border: 2.5px dashed var(--ink); }
+  /* ilustrasi hero: kartu korporat milik agent + transaksi hari ini */
+  .f-card {
+    left: 0; top: 16px; width: min(370px, 80%); aspect-ratio: 1.586; rotate: -6deg;
+    background: var(--navy); color: #fff; border: 2.5px solid var(--ink); border-radius: 20px;
+    box-shadow: 7px 7px 0 var(--ink); padding: 18px 22px; display: flex; flex-direction: column;
+    justify-content: space-between; overflow: hidden;
+  }
+  .f-card::after { content: ""; position: absolute; right: -60px; top: -60px; width: 180px; height: 180px; border-radius: 50%; background: var(--blue); opacity: .55; }
+  .f-card > * { position: relative; z-index: 1; }
+  .card-top { display: flex; justify-content: space-between; align-items: center; }
+  .card-top b { font: 800 26px/1 var(--display); letter-spacing: -0.02em; }
+  .card-top span { font: 600 11px var(--mono); letter-spacing: .08em; background: var(--yellow); color: var(--ink); border: 2px solid var(--ink); border-radius: 999px; padding: 4px 8px; }
+  .card-chip { width: 48px; height: 36px; border-radius: 8px; background: var(--yellow); border: 2px solid var(--ink); background-image: linear-gradient(var(--ink) 0 0), linear-gradient(var(--ink) 0 0); background-size: 100% 2px, 2px 100%; background-position: 0 50%, 50% 0; background-repeat: no-repeat; }
+  .card-num { font: 500 15px var(--mono); letter-spacing: .1em; }
+  .card-bottom { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; }
+  .card-bottom small { display: block; font: 500 10.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #AFC0E6; }
+  .card-bottom b { font-weight: 600; }
+  .f-feed { right: 0; top: 214px; width: min(330px, 74%); rotate: 2deg; overflow: hidden; }
+  .feed-head { padding: 9px 14px; border-bottom: 2px solid var(--ink); font: 600 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; display: flex; justify-content: space-between; }
+  .feed-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 9px 14px; border-top: 1.5px solid var(--ink); font-size: 14.5px; }
+  .feed-head + .feed-row { border-top: 0; }
+  .feed-row small { display: block; color: var(--mute); font-size: 12.5px; }
+  .feed-row.no { background: var(--red-soft); }
+  .feed-row.no b { color: var(--red); }
 
   /* ---------- tiga peran ---------- */
   .roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
@@ -369,14 +384,21 @@
       </div>
     </div>
     <div class="stage" aria-hidden="true">
-      <div class="float f-coin" data-speed="-0.18">USDC</div>
-      <div class="float f-dot" data-speed="0.12"></div>
-      <div class="float box f-slip" data-speed="-0.08">
-        <span class="slip-title">Slip pembayaran</span>
-        <dl><dt>Dari</dt><dd>Agent (kasir)</dd><dt>Ke</dt><dd>Rekening baru</dd><dt>Jumlah</dt><dd>Rp 85.000.000</dd></dl>
+      <div class="float f-card" data-speed="-0.07">
+        <div class="card-top"><b>PACTA</b><span>AI AGENT</span></div>
+        <div class="card-chip"></div>
+        <div class="card-num">VAULT 0xC1bE ···· 3bfE</div>
+        <div class="card-bottom">
+          <div><small>Pemegang</small><b>Agent restock</b></div>
+          <div><small>Limit</small><b>Rp 30 jt / hari</b></div>
+        </div>
       </div>
-      <div class="float f-stamp" data-speed="0.1">DITOLAK</div>
-      <div class="float box f-chip" data-speed="-0.04">pacta_pay(Kopi Jaya, Rp 6,5 jt) → <b>LOLOS</b></div>
+      <div class="float box f-feed" data-speed="0.05">
+        <div class="feed-head"><span>Transaksi hari ini</span><span>Kopi Nusantara</span></div>
+        <div class="feed-row"><span><b>Kopi Jaya</b><small>supplier terdaftar · Rp 6,5 jt</small></span><span class="tag done">Lolos</span></div>
+        <div class="feed-row no"><span><b>Rekening baru</b><small>email “rekening ganti” · Rp 85 jt</small></span><span class="tag bad">Ditolak</span></div>
+        <div class="feed-row"><span><b>Gelas Prima</b><small>supplier terdaftar · Rp 3,2 jt</small></span><span class="tag done">Lolos</span></div>
+      </div>
     </div>
   </div>
 </section>
