@@ -33,7 +33,7 @@
   a { color: var(--blue); font-weight: 600; }
   :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
   code, .mono { font-family: var(--mono); font-size: .88em; }
-  h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; letter-spacing: -0.02em; }
+  h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; letter-spacing: -0.02em; line-height: 1.1; }
   p { margin: 0; }
 
   .inner {
@@ -127,15 +127,36 @@
   .feed-row.no { background: var(--red-soft); }
   .feed-row.no b { color: var(--red); }
 
-  /* ---------- tiga peran ---------- */
-  .roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-  .role { padding: 24px; display: grid; gap: 10px; align-content: start; }
-  .role .ico { width: 48px; height: 48px; border-radius: 12px; border: 2px solid var(--ink); display: grid; place-items: center; font-size: 24px; background: var(--blue-soft); }
-  .role h3 { font-size: 24px; font-weight: 800; }
-  .role p { color: var(--mute); }
-  .role.vault { background: var(--navy); color: #fff; }
-  .role.vault p { color: #C9D2E8; }
-  .role.vault .ico { background: var(--yellow); }
+  /* ---------- tiga peran: alur mini ---------- */
+  .flow3 {
+    display: grid; gap: 14px 12px; align-items: stretch;
+    grid-template-columns: minmax(0, 1fr) 70px minmax(0, 1.15fr) 70px minmax(0, 1fr);
+    grid-template-areas: ". . fin . ." ". . down . ." "agent a1 vault a2 out";
+  }
+  .fl { padding: 20px; display: grid; gap: 10px; align-content: start; }
+  .fl .tag { justify-self: start; }
+  .fl h3 { font-size: 26px; font-weight: 800; }
+  .fl p { color: var(--mute); font-size: 15.5px; }
+  .fl-fin { grid-area: fin; background: var(--yellow); }
+  .fl-fin p { color: var(--ink); }
+  .fl-agent { grid-area: agent; }
+  .fl-vault { grid-area: vault; background: var(--navy); color: #fff; }
+  .fl-vault p { color: #C9D2E8; }
+  .fl-out { grid-area: out; }
+  .fl-down { grid-area: down; text-align: center; font: 600 13px var(--mono); letter-spacing: .03em; }
+  .fl-down::before { content: "↓"; display: block; font: 700 24px/1 var(--mono); margin-bottom: 4px; }
+  .fl-arrow { display: grid; place-content: center; text-align: center; gap: 4px; font: 600 12px/1.3 var(--mono); }
+  .fl-arrow::before { content: "→"; font: 700 30px/1 var(--mono); }
+  .fl-arrow.a1 { grid-area: a1; }
+  .fl-arrow.a2 { grid-area: a2; }
+  .code-chip { font: 500 13.5px var(--mono); background: var(--band); border: 2px solid var(--ink); border-radius: 10px; padding: 8px 10px; overflow-wrap: anywhere; }
+  .rules-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 15px; }
+  .rules-list li::before { content: "✓"; display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 8px; border-radius: 50%; background: var(--yellow); color: var(--ink); font: 700 12px var(--mono); }
+  .pay-rows { display: grid; gap: 6px; }
+  .pay-rows div { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14.5px; border: 2px solid var(--ink); border-radius: 10px; padding: 6px 10px; }
+  .pay-rows div.no { background: var(--red-soft); }
+  .fin-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .fin-chips span { font: 500 12.5px var(--mono); background: var(--card); border: 2px solid var(--ink); border-radius: 999px; padding: 3px 9px; }
 
   /* ---------- masalah ---------- */
   .problem { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 24px; align-items: start; }
@@ -334,6 +355,9 @@
   @media (max-width: 960px) {
     .hero .inner, .problem, .how, .bvb, .ucs, .closing, .twocol, .phase-head { grid-template-columns: 1fr; }
     .roadmap { grid-template-columns: 1fr; }
+    .flow3 { grid-template-columns: minmax(0, 1fr); grid-template-areas: "fin" "down" "agent" "a1" "vault" "a2" "out"; }
+    .fl-arrow { grid-auto-flow: column; gap: 10px; align-items: center; }
+    .fl-arrow::before { content: "↓"; font-size: 24px; }
     .phase-nav { position: static; grid-auto-flow: column; grid-auto-columns: minmax(150px, 1fr); overflow-x: auto; padding-bottom: 6px; }
     .roles, .map-row.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .stage { height: 340px; }
@@ -410,10 +434,36 @@
       <span class="eyebrow">Idenya dalam satu kalimat</span>
       <h2>AI boleh dibujuk, smart contract tidak.</h2>
     </div>
-    <div class="roles">
-      <div class="box role reveal"><div class="ico" aria-hidden="true">🤖</div><h3>Agent = kasir</h3><p>Boleh pintar, boleh tertipu. Agent hanya bisa <b>mengajukan</b> pembayaran ke vault.</p></div>
-      <div class="box role vault reveal"><div class="ico" aria-hidden="true">🔒</div><h3>Vault = brankas</h3><p>Satu-satunya pintu keluar uang. Vault hanya meloloskan pembayaran yang sesuai aturan, dan setiap keputusan tercatat permanen.</p></div>
-      <div class="box role reveal"><div class="ico" aria-hidden="true">🧾</div><h3>Finance = pemilik aturan</h3><p>Satu-satunya pihak yang bisa mengubah aturan: siapa penerima yang sah dan berapa batasnya.</p></div>
+    <div class="flow3 reveal">
+      <div class="box fl fl-fin">
+        <span class="tag">Finance · pemilik aturan</span>
+        <h3>Mengatur</h3>
+        <p>Satu-satunya pihak yang bisa mengubah aturan brankas.</p>
+        <div class="fin-chips"><span>12 supplier terdaftar</span><span>maks Rp 10 jt / transaksi</span><span>Rp 30 jt / hari</span></div>
+      </div>
+      <div class="fl-down">hanya finance yang bisa ubah aturan</div>
+      <div class="box fl fl-agent">
+        <span class="tag">AI agent · kasir</span>
+        <h3>Mengajukan</h3>
+        <p>Boleh pintar, boleh tertipu. Agent tidak memegang uang, hanya bisa mengajukan.</p>
+        <div class="code-chip">pay(Kopi Jaya, Rp 6,5 jt)</div>
+      </div>
+      <div class="fl-arrow a1" aria-hidden="true">ajukan</div>
+      <div class="box fl fl-vault">
+        <span class="tag">Vault · brankas</span>
+        <h3>Memeriksa</h3>
+        <p>Satu-satunya pintu keluar uang. Setiap pengajuan dicek dengan aturan finance.</p>
+        <ul class="rules-list"><li>Penerima terdaftar?</li><li>Di bawah limit?</li><li>Keputusan tercatat permanen</li></ul>
+      </div>
+      <div class="fl-arrow a2" aria-hidden="true">hanya yang sesuai</div>
+      <div class="box fl fl-out">
+        <span class="tag">Penerima</span>
+        <h3>Dibayar</h3>
+        <div class="pay-rows">
+          <div><span>Kopi Jaya</span><span class="tag done">Lolos</span></div>
+          <div class="no"><span>Rekening baru</span><span class="tag bad">Ditolak</span></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
