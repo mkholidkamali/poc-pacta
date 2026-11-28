@@ -230,6 +230,7 @@ broadcast/                catatan deploy ke Base Sepolia
 | [GOALS.md](GOALS.md) | tujuan POC dan bukti per goal (link Basescan) |
 | [DEMO.md](DEMO.md) | naskah demo 3 menit untuk tim |
 | [NEXT.md](NEXT.md) | selisih POC dengan desain D0 |
+| [PRODUCT.md](PRODUCT.md) | gambaran produk: apa yang dijual, contoh kasus, cara jual, keberatan yang akan muncul |
 
 ## Ruang lingkup
 
