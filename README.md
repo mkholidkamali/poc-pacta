@@ -160,10 +160,11 @@ cd agent
 npm run web
 ```
 
-Buka http://localhost:3000. Tampilannya terbagi tiga:
+Buka http://localhost:3000. Tampilannya terbagi empat:
 - **Kiri:** chat dengan agent yang sama.
+- **Tengah, "Alur kerja":** flowchart dari pesan pengguna sampai agent melapor. Kotak yang sedang berjalan menyala, jalur yang dilewati tergaris tegas, cabang yang tidak dilewati meredup, dan cek yang gagal menyala merah ke **REVERT**. Mode hacker masuk lewat jalur sendiri, melewati AI.
 - **Kanan atas, "Di dalam vault":** setiap pembayaran muncul sebagai slip, melewati 3 cek vault (pengaju, allowlist, limit) satu per satu, lalu dicap **LOLOS** atau **DITOLAK** dengan link Basescan. Aturan dan saldo di panel ini dibaca langsung dari kontrak.
-- **Kanan bawah, "Yang bisa didemokan":** 5 skenario siap klik, masing-masing dengan penjelasan apa yang dibuktikan, termasuk **mode hacker** (memanggil `spend()` langsung pakai key agent, tanpa AI).
+- **Kanan bawah, "Yang bisa didemokan":** 5 skenario siap klik, masing-masing dengan penjelasan apa yang dibuktikan, termasuk **mode hacker** (memanggil `spend()` langsung pakai key agent, tanpa AI). Skenario 1–3 selalu mulai dari percakapan baru supaya agent tetap naif dan hasilnya konsisten. Skenario 4 melanjutkan skenario 2.
 
 Server hanya bisa diakses dari komputermu sendiri (`127.0.0.1`), karena server ini memegang private key agent.
 

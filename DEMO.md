@@ -7,7 +7,8 @@
   ```bash
   npx tsx --env-file=../.env agent.ts
   ```
-- Kalau pakai UI, klik **Mulai percakapan baru** sebelum tim masuk, supaya agent tidak membawa percakapan saat latihan.
+- Memori agent otomatis di-reset setiap kali halaman dibuka, dan tombol skenario 1–3 selalu mulai dari percakapan baru. Jadi cukup refresh halaman sebelum tim masuk. Untuk skenario 4, klik setelah skenario 2, karena skenario 4 adalah lanjutannya.
+- Saat demo, arahkan mata tim ke panel **Alur kerja** di tengah: kotak yang menyala menunjukkan posisi proses saat itu, dan cek yang gagal menyala merah ke REVERT.
 - Tab browser sudah terbuka di vault: https://sepolia.basescan.org/address/0xC1bE5CD20B48637a8802b6705616Bc1163eE3bfE
 - Cadangan kalau LLM atau internet bermasalah: link transaksi di bagian **Bukti** bisa langsung dibuka.
 - Hasil gladi: agent siap sekitar 5 detik setelah dijalankan, dan setiap kalimat dijawab dalam 3–6 detik (termasuk menunggu blok). Ketiga kalimat selesai dalam kurang dari 30 detik.
