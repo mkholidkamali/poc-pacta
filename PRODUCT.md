@@ -55,6 +55,45 @@ Lapisan 1 adalah fondasi yang membuat janji "AI tidak bisa membobol" itu **bisa 
 
 ---
 
+## Peta produk: komponen lengkap
+
+Kalau sudah jadi produk, PACTA terdiri dari empat lapis: pengguna, produk PACTA di luar blockchain (off-chain), vault di blockchain (on-chain), dan pihak luar.
+
+```
+   Tim finance                          AI agent perusahaan
+   (pemilik aturan)                     (Claude, GPT, buatan sendiri)
+        │                                        │
+┌───────┼──────── Produk PACTA (off-chain) ──────┼───────┐
+│  Dashboard     Indexer       Intel ancaman    MCP server │
+│  atur/approve  log & alert   blocklist        tool pay() │
+└───────┼───────────▲──────────────▲─────────────┼───────┘
+        │           │ baca event   │             │
+        └──────► Vault (smart contract, on-chain) ◄┘
+                 satu per agent, aturan on-chain
+                    ▲                      │
+          Jembatan rupiah            Penerima
+          (mitra berlisensi)         (supplier, API, vendor)
+```
+
+| Komponen | Fungsinya | Dipakai oleh | Status sekarang | Fase |
+|---|---|---|---|---|
+| **Vault (smart contract)** | menyimpan dana dan menegakkan aturan. Satu-satunya pintu keluar uang | otomatis | ✅ versi mini (2 aturan, testnet) | 2 (D0) |
+| **MCP server** | memberi agent tool `pay()`, `preflight()`, `rules()`, dipasang dengan satu baris konfigurasi | AI agent | 🟡 logika ada di [agent/core.ts](agent/core.ts), belum dibungkus | 1 (prototype), 3 (produk) |
+| **Dashboard** | atur aturan, approve atau veto penerima baru, lihat transaksi dan penolakan | tim finance | 🟡 baru UI demo, belum bisa mengubah aturan | 3 |
+| **Indexer** | membaca event vault dari blockchain, menyimpannya sebagai log yang bisa dicari, mengirim notifikasi | dashboard, finance | ❌ | 3 |
+| **Intel ancaman** | mengumpulkan pola penolakan dari semua pelanggan menjadi blocklist bersama. Moat utama | semua vault | ❌ | 5 |
+| **Jembatan rupiah** | isi vault dari rupiah dan tarik kembali ke rupiah lewat mitra berlisensi | finance | ❌ | 5 |
+
+Komponen pendukung yang tidak digambar:
+- **Pembuat vault otomatis (factory):** pelanggan baru langsung dapat vault sendiri, tanpa deploy manual.
+- **Pengelolaan key dan gas:** agent tidak perlu memegang ETH, owner memakai multisig.
+- **Aturan dalam bahasa manusia:** finance mengetik "maks 30 juta per hari", sistem mengubahnya jadi aturan vault.
+- **Laporan compliance:** ekspor bukti untuk auditor.
+
+Vault adalah satu-satunya bagian di blockchain, dan bagian itu kita buka (open source) supaya dipercaya. Semua komponen off-chain adalah produk yang dijual.
+
+---
+
 ## Kenapa orang akan pakai
 
 1. **Membuka nilai agent yang sekarang terkunci.** Perusahaan sudah investasi di AI agent, tapi agent-nya cuma bisa "menyarankan", lalu manusia yang membayar. PACTA membuat agent bisa benar-benar menyelesaikan pekerjaannya.
@@ -242,6 +281,19 @@ POC hanya membuktikan bahwa **idenya bisa jalan secara teknis**. Yang belum terb
 2. **Bentuk produk mana yang mereka mau?** SDK, dashboard, atau keduanya.
 3. **Apakah hambatan stablecoin bisa diatasi** untuk pasar Indonesia, atau kita mulai dari pasar lain dulu.
 4. **Siapa pesaing yang sudah ada** dan apa yang membuat kita berbeda. Ada pemain di area serupa, misalnya modul izin di smart wallet, fitur spending limit dari penyedia wallet, dan startup pembayaran khusus AI agent. Tim perlu memetakan ini dengan detail.
+
+## Roadmap per fase
+
+Setiap fase punya **gerbang**: lanjut hanya kalau fase sebelumnya berhasil, supaya kita tidak berbulan-bulan membangun sesuatu yang tidak dibeli orang. Versi visualnya ada di [docs/roadmap.html](docs/roadmap.html).
+
+| Fase | Durasi | Yang dibangun / dikerjakan | Gerbang untuk lanjut |
+|---|---|---|---|
+| **0. POC** ✅ | selesai | vault 2 aturan, agent, UI demo, dokumen | ide terbukti jalan secara teknis |
+| **1. Validasi** ← sekarang | 1–2 minggu | peta pesaing, wawancara 5 calon pembeli, prototype MCP server sebagai alat demo | 2–3 perusahaan mau pilot |
+| **2. Kontrak D0** | 2–4 minggu | limit harian, penahanan penerima baru 24 jam + veto, `pause`/`revokeSpender`, `preflight()`, owner multisig | lolos review keamanan internal |
+| **3. MVP produk** | 1–2 bulan | MCP server, dashboard, indexer dan alert, factory vault, integrasi x402 | pelanggan bisa pasang sendiri dalam < 1 jam |
+| **4. Pilot** | 1–2 bulan | 2–3 design partner, audit kontrak sebelum mainnet, ukur hasil | ada pelanggan yang membayar |
+| **5. Skala** | seterusnya | intel ancaman, aturan bahasa manusia, jembatan rupiah, fitur enterprise | — |
 
 ## Langkah berikutnya
 
