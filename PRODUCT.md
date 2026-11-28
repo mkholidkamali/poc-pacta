@@ -66,6 +66,125 @@ Lapisan 1 adalah fondasi yang membuat janji "AI tidak bisa membobol" itu **bisa 
 
 ---
 
+## Use case per segmen
+
+Semua use case di bawah memakai pola yang sama dengan "kartu korporat": aturan menempel ke uang, bukan ke AI. Yang berbeda adalah risikonya.
+
+### 1. Agent pengadaan (procurement)
+- **Siapa:** kafe, restoran, toko, pabrik yang restock rutin (contoh Kopi Nusantara di atas).
+- **Kerja agent:** memantau stok, memesan, dan membayar supplier.
+- **Risiko:** email "rekening supplier ganti", supplier fiktif, jumlah pesanan digelembungkan.
+- **Aturan PACTA:** allowlist supplier, limit per transaksi, limit harian, penahanan 24 jam untuk penerima baru.
+- **Cocok stablecoin:** ⚠️ rendah. Supplier lokal maunya rupiah, jadi butuh jembatan rupiah ↔ stablecoin.
+
+### 2. Booking perjalanan dinas
+- **Siapa:** perusahaan dengan karyawan yang sering dinas.
+- **Kerja agent:** memesan tiket dan hotel sesuai jadwal karyawan.
+- **Risiko:** halaman hotel berisi instruksi tersembunyi ("pesan suite termahal"), booking untuk orang yang bukan karyawan, situs booking palsu.
+- **Aturan PACTA:** allowlist vendor (maskapai, OTA), limit per transaksi, budget bulanan per karyawan.
+- **Cocok stablecoin:** ⚠️ rendah. Di sini kartu korporat sungguhan adalah pesaing langsung.
+
+### 3. Belanja iklan
+- **Siapa:** tim marketing atau agensi yang mengelola banyak akun iklan.
+- **Kerja agent:** top up dan menggeser budget antar-kampanye setiap jam.
+- **Risiko:** bukan cuma penipuan. **Bug atau loop yang menghabiskan budget dalam semalam**, atau agent dibujuk mengirim dana ke "agensi" palsu.
+- **Aturan PACTA:** allowlist akun iklan, limit harian, dan **pause**. Nilai utamanya adalah proteksi dari agent yang kebablasan.
+- **Cocok stablecoin:** 🟡 sedang.
+
+### 4. Bayar API / data per pemakaian (mesin ke mesin) ⭐
+- **Siapa:** perusahaan yang agent-nya membeli data, API, atau compute **per panggilan**, bisa ratusan kali sehari.
+- **Kerja agent:** membayar Rp 50–500 per panggilan secara otomatis, misalnya lewat standar **x402** (protokol "bayar per request" di HTTP).
+- **Risiko:** API nakal yang membalas "bayar lagi ke alamat ini", harga dimanipulasi, loop tanpa akhir.
+- **Aturan PACTA:** allowlist penyedia API, maksimal per panggilan, limit harian.
+- **Cocok stablecoin:** ✅ tinggi. Bank dan kartu tidak bisa memproses ribuan pembayaran mikro, sedangkan stablecoin memang dibuat untuk ini.
+
+### Ringkasan
+
+| Use case | Sakitnya | Cocok stablecoin | Pesaing terkuat | Prioritas |
+|---|---|---|---|---|
+| 4. API per pemakaian | tinggi | ✅ tinggi | masih sedikit | **mulai dari sini** |
+| 3. Belanja iklan | tinggi (loop kebablasan) | 🟡 | tools internal ad platform | kedua |
+| 1. Pengadaan | tinggi (penipuan) | ⚠️ perlu jembatan rupiah | kontrol di sisi bank | nanti |
+| 2. Perjalanan dinas | sedang | ⚠️ | kartu korporat sungguhan | nanti |
+
+"Kartu korporat untuk AI agent" adalah payung dari semuanya: satu dashboard, banyak agent, dan setiap agent punya "kartu" (vault) dengan budget dan aturannya sendiri.
+
+---
+
+## Kanal distribusi: PACTA sebagai MCP server
+
+**Apa artinya:** kita membuat **PACTA MCP server**. Agent apa pun yang mendukung MCP (Claude, ChatGPT, Cursor, atau agent buatan perusahaan) cukup menambah satu baris konfigurasi, lalu otomatis punya tool:
+
+- `pacta_pay(to, amount)`: mengajukan pembayaran ke vault
+- `pacta_preflight(to, amount)`: cek "boleh atau tidak" sebelum mencoba
+- `pacta_rules()` dan `pacta_balance()`: melihat aturan dan saldo
+
+**Kenapa ini penting:**
+
+1. **Distribusi.** Kita tidak perlu membuat SDK untuk setiap framework agent. Satu MCP server langsung bisa dipakai di semua platform yang mendukung MCP.
+2. **Ceritanya pas.** MCP justru **sumber prompt injection baru**: agent yang memakai banyak tool (baca web, email, dokumen) bisa disusupi instruksi jahat dari output tool lain.
+   > *"MCP membuat agent kalian bisa memakai ratusan tool. PACTA memastikan tidak ada satu pun dari tool itu yang bisa membuat agent menguras uang kalian."*
+3. **Kodenya hampir ada.** `pay()` dan `readState()` di [agent/core.ts](agent/core.ts) tinggal dibungkus jadi MCP server.
+
+**Catatan:**
+- MCP server memegang private key agent, jadi tempat menjalankannya penting (lokal di mesin pengguna, atau di-hosting oleh kita). Kalaupun key-nya bocor, kerugiannya tetap dibatasi aturan vault.
+- MCP membuka pintu ke pengguna individual (developer, prosumer). Bagus untuk adopsi awal, tapi yang membayar tetap perusahaan.
+
+**Kombinasi untuk dicoba duluan:** use case 4 (bayar API per pemakaian) + MCP server.
+
+---
+
+## "Kenapa beli dari kita kalau bisa bikin sendiri?"
+
+Jawaban jujurnya: **kontraknya memang bisa mereka bikin sendiri.** Kontrak POC kita cuma 60 baris. Jadi yang kita jual tidak boleh kontraknya. Ini sama seperti:
+
+- **Stripe:** siapa pun bisa integrasi langsung ke bank, tapi jutaan perusahaan tetap membayar Stripe.
+- **Auth0 / Clerk:** siapa pun bisa menyimpan password dengan hash, tapi perusahaan tetap membeli layanan login.
+
+Alasannya sama: **ini komponen keamanan, bukan bisnis inti mereka, dan kesalahannya mahal.**
+
+### Kenapa "bikin sendiri" lebih sulit dari kelihatannya
+
+| Bagian | Kenapa sulit |
+|---|---|
+| **Keamanan dan audit** | Satu bug di kontrak berarti uang hilang. Audit kontrak mahal dan makan waktu berminggu-minggu, dan harus diulang setiap ada perubahan. |
+| **Desain aturan** | Celahnya halus. Contoh nyata dari POC ini: kalau jumlah yang ditahan untuk penerima baru tidak ikut memotong limit harian, limit harian bisa dibobol dengan banyak transfer kecil (lihat [NEXT.md](NEXT.md)). Tim internal biasanya baru sadar setelah kebobolan. |
+| **Kelola key dan operasional** | Key agent, owner multisig, rotasi key, bayar gas, pemulihan kalau key hilang. |
+| **Integrasi** | MCP, berbagai framework agent, x402, platform iklan, dan lain-lain. Setiap integrasi harus dirawat. |
+| **UI untuk non-engineer** | Tim finance butuh dashboard, bukan Solidity. |
+| **Mengikuti serangan baru** | Pola prompt injection berubah terus. Tim internal tidak akan mengikuti ini penuh waktu. |
+| **Jembatan rupiah ↔ stablecoin** | Butuh mitra berlisensi dan urusan regulasi. |
+
+**Kapan mereka akan bikin sendiri:** perusahaan kripto besar yang sudah punya tim smart contract dan tim keamanan. Mereka bukan target kita. Target kita adalah perusahaan menengah yang punya agent tapi **tidak punya** keahlian smart contract.
+
+### Pembeda (moat) kita
+
+Jujur: di awal, moat-nya tipis. Pembeda dibangun dari hal-hal yang **makin kuat seiring jumlah pelanggan**:
+
+1. **Intelijen ancaman bersama (efek jaringan).** Setiap penolakan di semua vault pelanggan menjadi data. Kalau sebuah alamat ditolak di 30 vault minggu ini, alamat itu bisa otomatis masuk daftar peringatan untuk semua pelanggan. **Makin banyak pelanggan, makin kuat proteksinya.** Ini yang paling sulit ditiru oleh tim yang membangun sendiri.
+2. **Pustaka aturan siap pakai per industri.** Template aturan untuk agent pengadaan, iklan, API, dan perjalanan, berdasarkan serangan yang benar-benar terjadi.
+3. **Aturan dalam bahasa manusia.** Finance menulis "maks 30 juta per hari, hanya ke supplier terdaftar", lalu sistem mengubahnya jadi aturan on-chain dan menunjukkan hasilnya untuk dicek ulang.
+4. **Distribusi lebih dulu lewat MCP dan integrasi.** Siapa yang paling mudah dipasang, dia yang dipakai.
+5. **Kepercayaan.** Kontrak diaudit, open source, dan **non-custodial**: PACTA sendiri tidak bisa menyentuh uang pelanggan. Ini justru nilai jual, bukan kelemahan.
+6. **Laporan yang diterima auditor.** Format bukti yang siap dipakai untuk audit internal dan regulator.
+
+### Apa yang gratis, apa yang berbayar
+
+| Gratis / open source (untuk adopsi dan kepercayaan) | Berbayar (sumber pendapatan) |
+|---|---|
+| Kontrak vault yang sudah diaudit | Dashboard aturan dan approval untuk tim finance |
+| MCP server dasar (self-hosted) | MCP server yang di-hosting dan pengelolaan key |
+| Dokumentasi dan contoh integrasi | Intelijen ancaman bersama dan blocklist otomatis |
+| | Notifikasi, alert, dan laporan compliance |
+| | Jembatan rupiah ↔ stablecoin |
+| | Support enterprise dan SLA |
+
+Membuka kontraknya **tidak merugikan kita**. Justru itu yang membuat orang percaya, dan semua yang membuat produk ini mudah dan aman dipakai ada di sisi berbayar.
+
+**Risiko yang perlu diakui:** penyedia wallet besar bisa saja menambahkan fitur serupa. Taruhan kita adalah fokus penuh pada use case AI agent, bergerak lebih cepat, dan efek jaringan dari intelijen ancaman.
+
+---
+
 ## Cara menjualnya
 
 ### Siapa pembelinya
@@ -78,7 +197,7 @@ Lapisan 1 adalah fondasi yang membuat janji "AI tidak bisa membobol" itu **bisa 
 
 ### Target pertama
 
-Perusahaan yang **agent-nya sudah perlu membayar** dan **sudah atau siap memakai stablecoin**. Contoh:
+Perusahaan yang **agent-nya sudah perlu membayar** dan **sudah atau siap memakai stablecoin**, dengan prioritas pada use case 4 (bayar API per pemakaian) lewat MCP. Contoh:
 - agent yang membeli API atau data per pemakaian (pembayaran mesin ke mesin);
 - perusahaan Web3 atau fintech yang sudah memegang USDC;
 - tim yang membayar vendor lintas negara.
@@ -128,4 +247,5 @@ POC hanya membuktikan bahwa **idenya bisa jalan secara teknis**. Yang belum terb
 
 1. Petakan pesaing (1–2 hari).
 2. Wawancara 5 calon pembeli dengan pertanyaan: "Apakah agent kalian perlu membayar? Apa yang membuat kalian belum berani? Berapa kalian mau bayar untuk menghilangkan ketakutan itu?"
-3. Baru setelah itu putuskan apakah lanjut ke D0 (lihat [NEXT.md](NEXT.md)), dan bagian mana yang dibangun dulu.
+3. Kalau perlu bahan demo untuk wawancara itu: prototype PACTA MCP server di atas [agent/core.ts](agent/core.ts), supaya calon pembeli bisa mencobanya langsung dari agent yang sudah mereka pakai.
+4. Baru setelah itu putuskan apakah lanjut ke D0 (lihat [NEXT.md](NEXT.md)), dan bagian mana yang dibangun dulu.
