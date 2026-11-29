@@ -92,7 +92,7 @@ flowchart LR
 | Goal | Isi | Selesai kalau… | Status |
 |---|---|---|---|
 | **G6 Riset mendalam** | 3 riset paralel menggantikan wawancara: (a) peta pesaing global, (b) bukti permintaan, (c) pasar dan regulasi Indonesia/SEA | ada [RESEARCH.md](RESEARCH.md) dengan sumber bertanggal untuk setiap klaim | ✅ 29 Nov 2026 |
-| **G7 Positioning final** | satu kalimat produk, siapa pembeli pertama, pasar pertama, jalur pembayaran pertama | PRODUCT.md dan halaman roadmap memakai keputusan yang sama | ⬜ menunggu keputusan tim (usulan di RESEARCH.md §5: jalur rupiah dulu) |
+| **G7 Positioning final** | satu kalimat produk, siapa pembeli pertama, pasar pertama, jalur pembayaran pertama | PRODUCT.md dan halaman roadmap memakai keputusan yang sama | ✅ 29 Nov 2026: jalur rupiah dulu (lihat "Keputusan positioning" di [PRODUCT.md](PRODUCT.md)) |
 | **G8 POC 2: PACTA MCP** | membungkus `pay()` dari POC jadi MCP server. Usulan baru: aturan PACTA di depan API disbursement Xendit (mode uji), bukan USDC | dari Claude Desktop: pembayaran sah **lolos**, pembayaran di luar aturan **ditolak** | ⬜ |
 | **G9 Gerbang keputusan** | lanjut ke kontrak D0, pivot, atau berhenti | keputusan tertulis berdasarkan kriteria di bawah | 🟡 penilaian awal di bawah |
 

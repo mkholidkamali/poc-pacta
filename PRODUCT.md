@@ -16,6 +16,23 @@ PACTA memisahkan dua hal itu: **AI yang memutuskan "mau bayar apa", dan aturan y
 
 ---
 
+## Keputusan positioning (G7, 29 Nov 2026)
+
+Diputuskan setelah riset di [RESEARCH.md](RESEARCH.md). Kalau bagian lain di dokumen ini bertentangan, **bagian ini yang berlaku**.
+
+| | Keputusan |
+|---|---|
+| **Satu kalimat** | PACTA adalah pagar untuk AI agent yang memegang uang perusahaan: limit, allowlist, dan penahanan rekening baru di depan transfer bank dan e-wallet, dengan jejak keputusan yang bisa diverifikasi. |
+| **Pesan utama** | Melindungi dari agent yang **kebablasan atau ditipu**. Data insiden (loop, tagihan bengkak, prompt injection) lebih kuat daripada data volume pembayaran. |
+| **Pasar pertama** | Indonesia |
+| **Jalur pertama** | **Payout rupiah** (transfer bank dan e-wallet) lewat API PSP berlisensi. Mulai dari Xendit (mode uji), lalu Flip atau DOKU. PACTA tidak memegang dana. |
+| **Pembeli pertama** | Platform agent Indonesia (contoh: Kata.ai, Qiscus) dan bisnis yang mengotomasi payout lewat agent. |
+| **Peran blockchain** | **Bukti audit**: hash setiap keputusan dicatat on-chain. Ini pencatatan, bukan pembayaran. Perlu dikonfirmasi konsultan hukum. |
+| **USDC / x402** | Bukan jalur pertama. Untuk pihak di luar Indonesia, atau dibuka lagi setelah POJK stablecoin terbit (target Jan 2027). Di Indonesia, stablecoin tidak boleh dipakai untuk membayar. |
+| **Yang sengaja tidak dikejar** | Kartu korporat di AS (wilayah Ramp), dan fitur aturan yang sudah gratis di Stripe, Coinbase, atau Circle untuk jalur kripto. |
+
+---
+
 ## Contoh kasus: jaringan kafe "Kopi Nusantara"
 
 **Situasinya:** Kopi Nusantara punya 20 cabang. Mereka memakai AI agent untuk restock otomatis: agent memantau stok biji kopi, susu, dan gelas, lalu memesan dan membayar ke supplier. Hemat waktu staf, dan stok tidak pernah kosong.
@@ -98,26 +115,26 @@ Vault adalah satu-satunya bagian di blockchain, dan bagian itu kita buka (open s
 
 PACTA tidak punya chat sendiri. PACTA adalah **dompet kantor sekaligus satpam** yang dipasang ke AI yang sudah dipakai orang.
 
-### 1. Lewat Claude (MCP) — paling cepat dicoba, fase 1
-- **Siapa:** Dina, analis di startup e-commerce, memakai Claude Desktop.
+### 1. Lewat Claude (MCP) — paling cepat dicoba, POC 2
+- **Siapa:** Dina, staf operasional di distributor kopi, memakai Claude Desktop.
 - **Pakai lewat:** PACTA MCP. Tim IT menambah satu blok konfigurasi.
-- **Bayar apa:** data harga marketplace dari penyedia API, Rp 50–500 per panggilan, USDC lewat x402.
-- **Alur:** Dina minta perbandingan harga → Claude memanggil `pacta_pay` → PACTA cek aturan → bayar → Claude menyajikan tabel → finance melihat log.
-- **Kalau Dina minta beli data Rp 2 juta:** ditolak karena melebihi limit harian Rp 200 ribu, dan Claude menawarkan pengajuan ke finance.
+- **Bayar apa:** invoice vendor dan supplier, lewat **transfer bank** (payout PSP berlisensi).
+- **Alur:** Dina minta Claude membayar 3 invoice minggu ini → Claude memanggil `pacta_pay` untuk tiap invoice → PACTA cek aturan → transfer dikirim lewat API payout → finance melihat log.
+- **Kalau salah satu invoice memakai rekening baru:** transfer ditahan 24 jam dan finance dapat notifikasi untuk menyetujui atau menolak. Kalau jumlahnya di atas limit, langsung ditolak.
 
 ### 2. Di dalam produk platform (SDK) — pembeli utama, fase 3
 - **Siapa:** "IklanPintar", startup yang membuat agent iklan untuk UMKM.
 - **Pakai lewat:** SDK PACTA di backend mereka. Setiap UMKM pelanggan dapat vault sendiri.
-- **Bayar apa:** top up saldo iklan setiap jam, dan biaya API AI.
+- **Bayar apa:** top up saldo iklan dan pembayaran ke vendor, lewat transfer bank atau e-wallet.
 - **Nilai untuk platform:** tidak perlu membangun kontrol uang sendiri, dan bisa menjanjikan "uang kamu dijaga aturan yang bisa dicek". PACTA dapat fee kecil per transaksi.
 
 ### 3. Agent otomatis tanpa chat — fase 3
 - **Siapa:** tim engineering dengan agent ops yang jalan terjadwal.
-- **Bayar apa:** sewa GPU per jam saat traffic naik, dan API pihak ketiga.
+- **Bayar apa:** sewa GPU per jam saat traffic naik, dan API pihak ketiga. Vendor luar negeri dibayar lewat kartu atau USDC (jalur berikutnya).
 - **Skenario:** agent kena bug dan terus menyewa GPU → begitu limit harian tercapai, semua permintaan ditolak dan on-call dapat alert → on-call menekan pause. Kerugian maksimal sudah ditentukan dari awal.
 
-### 4. Restock supplier lokal — jalur QRIS/bank, fase 5
-- **Siapa:** Kopi Nusantara, agent restock membayar supplier lewat QRIS atau transfer bank.
+### 4. Restock supplier lokal — jalur transfer bank (pertama), QRIS (nanti)
+- **Siapa:** Kopi Nusantara, agent restock membayar supplier lewat transfer bank. QRIS menyusul, karena butuh mitra issuer.
 - **Skenario:** email palsu "rekening ganti" Rp 85 juta ditolak, karena rekeningnya tidak terdaftar dan jumlahnya di atas limit.
 
 ### Siapa melihat apa
@@ -127,7 +144,7 @@ PACTA tidak punya chat sendiri. PACTA adalah **dompet kantor sekaligus satpam** 
 | Developer | Satu blok konfigurasi MCP, atau `pacta.pay()` lewat SDK |
 | AI agent | 4 tool: `pacta_pay`, `pacta_preflight`, `pacta_rules`, `pacta_balance` |
 | Finance / pemilik | Dashboard aturan, approve atau veto, log, notifikasi |
-| Penerima | Tidak ada yang berubah: tetap terima USDC, kartu, atau QRIS seperti biasa |
+| Penerima | Tidak ada yang berubah: tetap terima transfer bank, e-wallet, atau kartu seperti biasa |
 
 **Uangnya di mana?** Di vault atau rekening milik pelanggan, bukan di PACTA. Alurnya: finance mengisi vault → agent mengajukan → pagar aturan → jalur pembayaran → penerima.
 
@@ -182,10 +199,12 @@ Semua use case di bawah memakai pola yang sama dengan "kartu korporat": aturan m
 
 | Use case | Sakitnya | Cocok stablecoin | Pesaing terkuat | Prioritas |
 |---|---|---|---|---|
-| 4. API per pemakaian | tinggi | ✅ tinggi | masih sedikit | **mulai dari sini** |
-| 3. Belanja iklan | tinggi (loop kebablasan) | 🟡 | tools internal ad platform | kedua |
-| 1. Pengadaan | tinggi (penipuan) | ⚠️ perlu jembatan rupiah | kontrol di sisi bank | nanti |
-| 2. Perjalanan dinas | sedang | ⚠️ | kartu korporat sungguhan | nanti |
+| 1. Pengadaan / payout vendor di Indonesia | tinggi (penipuan) | tidak perlu (jalur rupiah) | kontrol di dashboard PSP dan bank | **mulai dari sini** (keputusan G7) |
+| 3. Belanja iklan | tinggi (loop kebablasan) | tidak perlu | tools internal ad platform | kedua |
+| 4. API per pemakaian | tinggi | ✅ tinggi, tapi dilarang untuk pembayaran di Indonesia | Coinbase, Circle, Stripe (gratis) | hanya untuk pihak luar negeri |
+| 2. Perjalanan dinas | sedang | — | Ramp, kartu korporat | dilepas |
+
+Catatan: prioritas di atas sudah mengikuti keputusan G7. Kolom "cocok stablecoin" di uraian use case sebelumnya ditulis sebelum riset regulasi.
 
 "Kartu korporat untuk AI agent" adalah payung dari semuanya: satu dashboard, banyak agent, dan setiap agent punya "kartu" (vault) dengan budget dan aturannya sendiri.
 
@@ -295,7 +314,7 @@ Ramp ([ramp.com](https://ramp.com)) adalah platform kartu korporat di AS: 85.000
 
 1. **Vault on-chain.** Pagar aturan yang tidak bisa dibujuk: allowlist, limit, penahanan penerima baru, pause.
 2. **Satu `pay()` untuk agent**, lewat MCP dan SDK.
-3. **Router jalur pembayaran.** Mulai dari x402 + USDC, lalu QRIS dan bank lokal.
+3. **Router jalur pembayaran.** Mulai dari payout rupiah (transfer bank dan e-wallet) lewat PSP berlisensi, lalu QRIS. USDC/x402 untuk pihak di luar Indonesia.
 4. **Satu aturan dan satu log audit** untuk semua jalur.
 5. **Dashboard** untuk atur aturan dan approve/veto.
 6. **Intel ancaman bersama.** Blocklist dari semua pelanggan.
@@ -323,12 +342,12 @@ Catatan: jaminan "tidak bisa dibujuk" hanya penuh di jalur on-chain. Di jalur ka
 
 ### Target pertama
 
-Perusahaan yang **agent-nya sudah perlu membayar** dan **sudah atau siap memakai stablecoin**, dengan prioritas pada use case 4 (bayar API per pemakaian) lewat MCP. Contoh:
-- agent yang membeli API atau data per pemakaian (pembayaran mesin ke mesin);
-- perusahaan Web3 atau fintech yang sudah memegang USDC;
-- tim yang membayar vendor lintas negara.
+Mengikuti keputusan G7: **platform agent dan bisnis di Indonesia yang agent-nya membayar vendor lewat transfer bank atau e-wallet.** Contoh:
+- platform agent AI lokal yang agent-nya mulai bertindak, misalnya refund, top up, atau bayar vendor (Kata.ai, Qiscus);
+- bisnis yang mengotomasi payout ke supplier atau mitra;
+- tim finance yang ingin memberi agent akses payout tanpa memberi akses dashboard PSP.
 
-Untuk perusahaan yang 100% rupiah dan bank lokal (seperti Kopi Nusantara di contoh), hambatannya lebih besar karena perlu jembatan rupiah ↔ stablecoin. Ini segmen yang lebih besar tapi lebih lambat.
+Perusahaan kripto atau yang membayar vendor luar negeri dengan USDC adalah segmen kedua, karena di sana kita bersaing dengan alat gratis dari Coinbase, Circle, dan Stripe.
 
 ### Alur penjualan
 
@@ -352,8 +371,8 @@ Untuk perusahaan yang 100% rupiah dan bank lokal (seperti Kopi Nusantara di cont
 
 | Keberatan | Jawaban jujur |
 |---|---|
-| **"Kenapa harus blockchain? Bank kan punya limit transfer."** | Limit bank dikontrol oleh vendor dan tidak bisa diverifikasi pihak luar. Di PACTA, aturan dijalankan oleh kode publik yang **tidak bisa dilewati siapa pun, termasuk PACTA sendiri**, dan setiap keputusan bisa diperiksa auditor. Tapi jujur: untuk pembayaran rupiah biasa, kontrol di sisi bank adalah pesaing nyata. Keunggulan kita paling kuat di pembayaran stablecoin, lintas negara, dan mesin ke mesin. |
-| **"Kami belum pakai stablecoin."** | Ini hambatan terbesar di Indonesia. Opsinya: mulai dari segmen yang sudah memakai stablecoin, atau bangun jembatan rupiah ↔ stablecoin bersama mitra berlisensi. |
+| **"Kenapa harus blockchain? Bank kan punya limit transfer."** | Limit bank dikontrol oleh vendor dan tidak bisa diverifikasi pihak luar. Di PACTA, aturan dijalankan oleh kode publik yang **tidak bisa dilewati siapa pun, termasuk PACTA sendiri**, dan setiap keputusan bisa diperiksa auditor. Setelah keputusan G7, uangnya bergerak lewat jalur rupiah biasa. Blockchain dipakai sebagai **bukti audit**: hash setiap keputusan dicatat on-chain, sehingga log tidak bisa diubah diam-diam, termasuk oleh PACTA. Pesaing nyatanya tetap kontrol di dashboard PSP dan bank, tapi itu bukan untuk agent dan tidak bisa dipanggil lewat API. |
+| **"Kami belum pakai stablecoin."** | Tidak perlu. Jalur pertama PACTA adalah transfer bank dan e-wallet dalam rupiah. Stablecoin memang tidak boleh dipakai untuk pembayaran di Indonesia. |
 | **"Vendor AI kami nanti juga akan punya fitur pengaman."** | Pengaman di dalam AI tetap bisa dibujuk. Selain itu, perusahaan sering memakai lebih dari satu vendor AI. Aturan yang menempel ke uang lebih tahan lama daripada aturan yang menempel ke model. |
 | **"Bagaimana kalau smart contract-nya yang bug?"** | Valid. Karena itu kontraknya harus kecil, diaudit, dan open source sebelum memegang uang sungguhan. POC ini belum diaudit. |
 | **"Bagaimana kalau key pemilik yang dicuri?"** | Owner harus multisig (beberapa orang harus setuju), bukan satu private key. Ini wajib di versi produksi. |
@@ -366,7 +385,7 @@ POC hanya membuktikan bahwa **idenya bisa jalan secara teknis**. Yang belum terb
 
 1. **Apakah ada yang mau membayar?** Kita perlu ngobrol dengan minimal 5 calon pembeli yang agent-nya sudah perlu membayar.
 2. **Bentuk produk mana yang mereka mau?** SDK, dashboard, atau keduanya.
-3. **Apakah hambatan stablecoin bisa diatasi** untuk pasar Indonesia, atau kita mulai dari pasar lain dulu.
+3. **Status hukum PACTA** sebagai lapisan aturan di depan PSP: apakah perlu terdaftar sebagai Penyelenggara Penunjang di BI. Perlu konsultan hukum. (Soal stablecoin sudah terjawab: tidak boleh untuk pembayaran di Indonesia.)
 4. **Siapa pesaing yang sudah ada** dan apa yang membuat kita berbeda. Ada pemain di area serupa, misalnya modul izin di smart wallet, fitur spending limit dari penyedia wallet, dan startup pembayaran khusus AI agent. Tim perlu memetakan ini dengan detail.
 
 ## Roadmap per fase
@@ -376,9 +395,9 @@ Setiap fase punya **gerbang**: lanjut hanya kalau fase sebelumnya berhasil, supa
 | Fase | Durasi | Yang dibangun / dikerjakan | Gerbang untuk lanjut |
 |---|---|---|---|
 | **0. POC** ✅ | selesai | vault 2 aturan, agent, UI demo, dokumen | ide terbukti jalan secara teknis |
-| **1. Validasi** ← sekarang | 1–2 minggu | peta pesaing, wawancara 5 calon pembeli, prototype MCP server sebagai alat demo | 2–3 perusahaan mau pilot |
+| **1. Validasi** ← sekarang | 1–2 minggu | ✅ riset dari meja ([RESEARCH.md](RESEARCH.md)), ✅ positioning G7, POC 2: PACTA MCP + payout Xendit (mode uji) | lihat gerbang G9 di [GOALS.md](GOALS.md) |
 | **2. Kontrak D0** | 2–4 minggu | limit harian, penahanan penerima baru 24 jam + veto, `pause`/`revokeSpender`, `preflight()`, owner multisig | lolos review keamanan internal |
-| **3. MVP produk** | 1–2 bulan | MCP server, dashboard, indexer dan alert, factory vault, integrasi x402 | pelanggan bisa pasang sendiri dalam < 1 jam |
+| **3. MVP produk** | 1–2 bulan | MCP server, SDK, dashboard, alert, konektor payout rupiah (Xendit, lalu Flip atau DOKU), bukti audit on-chain | pelanggan bisa pasang sendiri dalam < 1 jam |
 | **4. Pilot** | 1–2 bulan | 2–3 design partner, audit kontrak sebelum mainnet, ukur hasil | ada pelanggan yang membayar |
 | **5. Skala** | seterusnya | intel ancaman, aturan bahasa manusia, jembatan rupiah, fitur enterprise | — |
 
