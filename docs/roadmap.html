@@ -105,32 +105,23 @@
   .hero .lead { font-size: 20px; color: var(--mute); max-width: 54ch; margin-top: 22px; }
   .hero .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
   .hero .kicker { margin-bottom: 18px; display: inline-flex; }
-  .stage { position: relative; height: 420px; }
+  .stage { position: relative; height: 520px; }
   .float { position: absolute; will-change: transform; }
-  /* ilustrasi hero: kartu korporat milik agent + transaksi hari ini */
-  .f-card {
-    left: 0; top: 16px; width: min(370px, 80%); aspect-ratio: 1.586; rotate: -6deg;
-    background: var(--navy); color: #fff; border: 2.5px solid var(--ink); border-radius: 20px;
-    box-shadow: 7px 7px 0 var(--ink); padding: 18px 22px; display: flex; flex-direction: column;
-    justify-content: space-between; overflow: hidden;
+  /* ilustrasi hero: pay() → pagar aturan → jalur pembayaran */
+  .h-label { display: block; font: 600 11.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mute); margin-bottom: 8px; }
+  .h-req { left: 0; top: 8px; width: min(330px, 80%); padding: 14px 16px; rotate: -2deg; }
+  .h-req code { font-size: 15px; font-weight: 500; }
+  .h-gate {
+    left: 14%; top: 120px; width: min(300px, 74%); padding: 14px 16px; rotate: 1.5deg;
+    background: var(--navy); color: #fff; border: 2.5px solid var(--ink); border-radius: 16px; box-shadow: 6px 6px 0 var(--ink);
   }
-  .f-card::after { content: ""; position: absolute; right: -60px; top: -60px; width: 180px; height: 180px; border-radius: 50%; background: var(--blue); opacity: .55; }
-  .f-card > * { position: relative; z-index: 1; }
-  .card-top { display: flex; justify-content: space-between; align-items: center; }
-  .card-top b { font: 800 26px/1 var(--display); letter-spacing: -0.02em; }
-  .card-top span { font: 600 11px var(--mono); letter-spacing: .08em; background: var(--yellow); color: var(--ink); border: 2px solid var(--ink); border-radius: 999px; padding: 4px 8px; }
-  .card-chip { width: 48px; height: 36px; border-radius: 8px; background: var(--yellow); border: 2px solid var(--ink); background-image: linear-gradient(var(--ink) 0 0), linear-gradient(var(--ink) 0 0); background-size: 100% 2px, 2px 100%; background-position: 0 50%, 50% 0; background-repeat: no-repeat; }
-  .card-num { font: 500 15px var(--mono); letter-spacing: .1em; }
-  .card-bottom { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; }
-  .card-bottom small { display: block; font: 500 10.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #AFC0E6; }
-  .card-bottom b { font-weight: 600; }
-  .f-feed { right: 0; top: 214px; width: min(330px, 74%); rotate: 2deg; overflow: hidden; }
-  .feed-head { padding: 9px 14px; border-bottom: 2px solid var(--ink); font: 600 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; display: flex; justify-content: space-between; }
-  .feed-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 9px 14px; border-top: 1.5px solid var(--ink); font-size: 14.5px; }
-  .feed-head + .feed-row { border-top: 0; }
-  .feed-row small { display: block; color: var(--mute); font-size: 12.5px; }
-  .feed-row.no { background: var(--red-soft); }
-  .feed-row.no b { color: var(--red-ink); }
+  .h-gate .h-label { color: #C9D2E8; }
+  .h-gate ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 15px; }
+  .h-gate li::before { content: "✓"; display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 8px; border-radius: 50%; background: var(--yellow); color: var(--ink); font: 700 12px var(--mono); }
+  .h-rails { right: 0; top: 268px; width: min(300px, 72%); padding: 12px 14px; rotate: -1.5deg; display: grid; gap: 6px; }
+  .rail { display: flex; justify-content: space-between; align-items: center; gap: 8px; border: 2px solid var(--ink); border-radius: 10px; padding: 6px 10px; font-size: 14.5px; }
+  .rail small { color: var(--mute); font-size: 12.5px; }
+  .rail.on { background: var(--green-soft); }
 
   /* ---------- tiga peran: alur mini ---------- */
   .flow3 {
@@ -351,6 +342,28 @@
   .split td:first-child { border-right: 2px solid var(--ink); }
   .split tr:last-child td { border-bottom: 0; }
 
+  /* ---------- kompetitor: Ramp ---------- */
+  .rv { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 22px; align-items: start; }
+  .rv .box { padding: 22px; display: grid; gap: 12px; align-content: start; }
+  .rv h3 { font-size: 24px; font-weight: 800; }
+  .rv-list { margin: 0; padding-left: 22px; display: grid; gap: 6px; font-size: 15.5px; }
+  .rv-list li::marker { font-weight: 700; }
+  .rv-list .new { background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px; padding: 0 5px; font: 600 11px var(--mono); letter-spacing: .05em; text-transform: uppercase; margin-left: 4px; }
+  .rv-vs { overflow: hidden; }
+  .rv-vs table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .rv-vs th, .rv-vs td { padding: 10px 12px; border-bottom: 2px solid var(--ink); text-align: left; vertical-align: top; }
+  .rv-vs th { font: 600 12.5px var(--mono); text-transform: uppercase; letter-spacing: .05em; background: var(--ink); color: #fff; }
+  .rv-vs th:last-child { background: var(--blue); }
+  .rv-vs td:first-child { font-weight: 600; width: 26%; }
+  .rv-vs td:last-child { background: var(--blue-soft); }
+  .rv-vs tr:last-child td { border-bottom: 0; }
+  .rv-copy { display: flex; flex-wrap: wrap; gap: 8px; }
+  .rv-copy span { font: 500 13px var(--mono); background: var(--card); border: 2px solid var(--ink); border-radius: 999px; padding: 4px 10px; }
+  .rv-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 22px; }
+  .rv-stats div { border: 2px solid var(--ink); border-radius: 14px; background: var(--card); padding: 12px 14px; box-shadow: var(--shadow-sm); }
+  .rv-stats b { font: 800 30px/1.1 var(--display); display: block; font-variant-numeric: tabular-nums; }
+  .rv-stats small { color: var(--mute); font-size: 14px; }
+
   /* ---------- penutup ---------- */
   .closing { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 32px; align-items: center; }
   .closing h2 { font-size: clamp(34px, 5vw, 58px); line-height: 1.02; font-weight: 800; }
@@ -366,12 +379,13 @@
     .fl-arrow::before { content: "↓"; font-size: 24px; }
     .phase-nav { position: static; grid-auto-flow: column; grid-auto-columns: minmax(150px, 1fr); overflow-x: auto; overscroll-behavior-x: contain; padding-bottom: 6px; }
     .roles, .map-row.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .stage { height: 340px; }
+    .rv { grid-template-columns: 1fr; }
+    .stage { height: 540px; }
     .toplinks { display: none; }
   }
   @media (max-width: 600px) {
     .band { padding-block: 64px; }
-    .roles, .map-row.two, .map-row.four, .mini, .kpis { grid-template-columns: 1fr; }
+    .roles, .map-row.two, .map-row.four, .mini, .kpis, .rv-stats { grid-template-columns: 1fr; }
     .stage { display: none; }
     .hero { padding-block: 48px 64px; }
     .ramp { grid-template-columns: 1fr; }
@@ -394,6 +408,7 @@
       <a href="#masalah">Masalahnya</a>
       <a href="#cara-kerja">Cara kerja</a>
       <a href="#peta">Peta produk</a>
+      <a href="#ramp">Ramp</a>
       <a href="#roadmap">Roadmap</a>
       <a href="#usecase">Use case</a>
       <a href="#kenapa">Kenapa kita</a>
@@ -408,28 +423,28 @@
   <div class="inner">
     <div>
       <span class="tag now kicker">Peta jalan · posisi sekarang: fase 1</span>
-      <h1>Kartu korporat <span class="mark">untuk AI agent</span>.</h1>
-      <p class="lead">Perusahaan ingin AI agent bisa membayar sendiri, tapi takut agent-nya ditipu. PACTA memisahkan dua hal: AI memutuskan <b>mau bayar apa</b>, aturan pemilik memutuskan <b>boleh atau tidak</b>. Aturannya dijalankan smart contract, jadi tidak bisa dibujuk.</p>
+      <h1>Pagar uang <span class="mark">untuk AI agent</span>.</h1>
+      <p class="lead">Satu <code>pay()</code> untuk semua jalur pembayaran: USDC, kartu, QRIS, dan bank. Setiap pembayaran melewati satu pagar aturan yang <b>tidak bisa dibujuk</b> dan <b>tidak perlu dipercaya</b>. Ibarat OpenRouter, tapi untuk uang.</p>
       <div class="cta">
         <a class="btn" href="#cara-kerja">Coba cara kerjanya</a>
         <a class="btn white" href="#roadmap">Lihat roadmap</a>
       </div>
     </div>
     <div class="stage" aria-hidden="true">
-      <div class="float f-card" data-speed="-0.07">
-        <div class="card-top"><b>PACTA</b><span>AI AGENT</span></div>
-        <div class="card-chip"></div>
-        <div class="card-num">VAULT 0xC1bE ···· 3bfE</div>
-        <div class="card-bottom">
-          <div><small>Pemegang</small><b>Agent restock</b></div>
-          <div><small>Limit</small><b>Rp 30 jt / hari</b></div>
-        </div>
+      <div class="float box h-req" data-speed="-0.06">
+        <span class="h-label">AI agent</span>
+        <code>pacta.pay(WeatherData, 1,60 USDC)</code>
       </div>
-      <div class="float box f-feed" data-speed="0.05">
-        <div class="feed-head"><span>Transaksi hari ini</span><span>Kopi Nusantara</span></div>
-        <div class="feed-row"><span><b>Kopi Jaya</b><small>supplier terdaftar · Rp 6,5 jt</small></span><span class="tag done">Lolos</span></div>
-        <div class="feed-row no"><span><b>Rekening baru</b><small>email “rekening ganti” · Rp 85 jt</small></span><span class="tag bad">Ditolak</span></div>
-        <div class="feed-row"><span><b>Gelas Prima</b><small>supplier terdaftar · Rp 3,2 jt</small></span><span class="tag done">Lolos</span></div>
+      <div class="float h-gate" data-speed="-0.02">
+        <span class="h-label">Pagar aturan PACTA</span>
+        <ul><li>Penerima terdaftar</li><li>Di bawah limit harian</li><li>Tidak ada di blocklist</li></ul>
+      </div>
+      <div class="float box h-rails" data-speed="0.04">
+        <span class="h-label">Jalur dipilih otomatis</span>
+        <div class="rail on"><b>x402 · USDC</b><span class="tag done">Dipakai</span></div>
+        <div class="rail"><b>Kartu</b><small>Ramp, penerbit lain</small></div>
+        <div class="rail"><b>QRIS</b><small>PSP lokal</small></div>
+        <div class="rail"><b>Transfer bank</b><small>PSP lokal</small></div>
       </div>
     </div>
   </div>
@@ -549,36 +564,90 @@
     <div class="sec-head reveal">
       <span class="eyebrow">Gambaran besar</span>
       <h2>Peta produk lengkap</h2>
-      <p>Hanya vault yang ada di blockchain, dan bagian itu kita buka (open source) supaya dipercaya. Semua yang lain adalah produk yang dijual.</p>
+      <p>Agent cukup memanggil satu <code>pay()</code>. PACTA menjalankan pagar aturan, memilih jalur pembayaran, dan mencatat semuanya di satu log audit. PACTA tidak pernah memegang dana.</p>
     </div>
     <div class="box map reveal">
       <div class="map-row two">
-        <div class="node user"><b>Tim finance</b><small>Pemilik aturan. Memakai dashboard.</small></div>
-        <div class="node user"><b>AI agent perusahaan</b><small>Claude, GPT, Cursor, atau buatan sendiri. Memakai MCP server.</small></div>
+        <div class="node user"><b>Tim finance / pemilik</b><small>Atur aturan dan approve atau veto lewat dashboard.</small></div>
+        <div class="node user"><b>AI agent</b><small>Claude, GPT, Cursor, atau agent buatan platform. Memakai MCP atau SDK.</small></div>
       </div>
       <div class="arrow" aria-hidden="true">↓ &nbsp; ↓</div>
       <div class="zone">
-        <span class="tag">Produk PACTA · off-chain</span>
+        <span class="tag">Produk PACTA</span>
         <div class="map-row four">
-          <div class="node"><b>Dashboard</b><small>Atur aturan, approve atau veto, lihat log.</small><span class="tag later">Fase 3</span></div>
-          <div class="node"><b>MCP server</b><small>Tool <code>pacta_pay()</code> untuk agent, satu blok konfigurasi.</small><span class="tag now">Prototype fase 1</span></div>
-          <div class="node"><b>Indexer &amp; alert</b><small>Baca event vault, simpan log, kirim notifikasi.</small><span class="tag later">Fase 3</span></div>
+          <div class="node"><b>MCP &amp; SDK</b><small>Satu <code>pay()</code> untuk agent, satu blok konfigurasi.</small><span class="tag now">Prototype fase 1</span></div>
+          <div class="node"><b>Pagar aturan</b><small>Allowlist, limit, penahanan penerima baru, pause. Satu aturan untuk semua jalur.</small><span class="tag done">Versi mini ada</span></div>
+          <div class="node"><b>Dashboard &amp; log</b><small>Atur aturan, approve atau veto, satu log audit, notifikasi.</small><span class="tag later">Fase 3</span></div>
           <div class="node"><b>Intel ancaman</b><small>Blocklist bersama dari penolakan semua pelanggan.</small><span class="tag later">Fase 5</span></div>
         </div>
       </div>
-      <div class="arrow" aria-hidden="true">↓ &nbsp; ↑</div>
-      <div class="node vault"><b>Vault (smart contract) · on-chain</b><small>Satu per agent. Menegakkan aturan: allowlist, limit per transaksi, limit harian, penahanan penerima baru, pause.</small><span class="tag done">Versi mini sudah ada</span></div>
-      <div class="arrow" aria-hidden="true">↕ &nbsp; ↓</div>
-      <div class="map-row two">
-        <div class="node"><b>Jembatan rupiah</b><small>Isi dan tarik dana rupiah ↔ stablecoin lewat mitra berlisensi.</small><span class="tag later">Fase 5</span></div>
-        <div class="node"><b>Penerima</b><small>Supplier, penyedia API, dan vendor yang sudah disetujui.</small></div>
+      <div class="arrow" aria-hidden="true">↓ router memilih jalur ↓</div>
+      <div class="zone">
+        <span class="tag">Jalur pembayaran</span>
+        <div class="map-row four">
+          <div class="node vault"><b>Vault on-chain</b><small>USDC dan x402. Aturan dijalankan smart contract, bisa diverifikasi siapa pun.</small><span class="tag done">Jalur pertama</span></div>
+          <div class="node"><b>Kartu</b><small>Lewat penerbit kartu, termasuk Ramp. Untuk checkout SaaS.</small><span class="tag later">Fase 3+</span></div>
+          <div class="node"><b>QRIS &amp; bank</b><small>Lewat PSP lokal, untuk supplier dan merchant Indonesia.</small><span class="tag later">Fase 5</span></div>
+          <div class="node"><b>Stripe MPP</b><small>Pembayaran mesin ke mesin.</small><span class="tag later">Nanti</span></div>
+        </div>
+      </div>
+      <div class="arrow" aria-hidden="true">↓</div>
+      <div class="node"><b>Penerima</b><small>Penyedia API, SaaS, supplier, dan vendor yang sudah disetujui.</small></div>
+      <p class="note">Jaminan “tidak bisa dibujuk” paling kuat di jalur vault on-chain. Di jalur kartu dan bank, aturan dijalankan server PACTA dan kontrol penerbit kartu.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RAMP ===================== -->
+<section class="band alt" id="ramp">
+  <div class="inner">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Kompetitor utama</span>
+      <h2>Ramp sudah membuktikan pasarnya nyata</h2>
+      <p>Ramp adalah platform kartu korporat di AS, dan sudah meluncurkan produk untuk AI agent. Kita jadikan mereka inspirasi sekaligus pembanding, lalu mengambil posisi yang tidak bisa mereka isi.</p>
+    </div>
+    <div class="rv-stats reveal">
+      <div><b>85.000+</b><small>pelanggan</small></div>
+      <div><b>$60 miliar</b><small>valuasi (Oktober 2026)</small></div>
+      <div><b>± $2 miliar</b><small>pendapatan per tahun</small></div>
+    </div>
+    <div class="rv">
+      <div class="box reveal">
+        <h3>Yang dijual Ramp</h3>
+        <ol class="rv-list">
+          <li>Kartu korporat gratis, dengan limit dan kunci vendor</li>
+          <li>Expense management dan reimburse</li>
+          <li>Bill pay, termasuk stablecoin</li>
+          <li>Procurement dan approval</li>
+          <li>Akuntansi otomatis</li>
+          <li>Treasury: rekening giro dan investasi</li>
+          <li>Ramp Intelligence: AI peninjau pengeluaran</li>
+          <li>Ramp for Agents: kartu sekali pakai, MCP, x402 <span class="new">Agent</span></li>
+          <li>Router.com: gateway model AI <span class="new">Baru</span></li>
+        </ol>
+        <p class="note">Uangnya dari fee transaksi dan langganan Plus ($15/user/bulan). Kartunya gratis.</p>
+        <span class="eyebrow">Yang kita contek</span>
+        <div class="rv-copy"><span>produk inti gratis</span><span>data pelanggan sebagai moat</span><span>satu kunci per agent</span><span>izin terikat merchant + jumlah</span><span>distribusi lewat MCP</span></div>
+      </div>
+      <div class="box rv-vs reveal">
+        <table>
+          <thead><tr><th></th><th>Ramp</th><th>PACTA</th></tr></thead>
+          <tbody>
+            <tr><td>Bentuk</td><td>Aplikasi untuk tim finance</td><td>Lapisan aturan yang dipasang platform lain</td></tr>
+            <tr><td>Jalur</td><td>Hanya di dalam akun Ramp</td><td>Netral: banyak jalur, Ramp bisa jadi salah satunya</td></tr>
+            <tr><td>Siapa yang menegakkan aturan</td><td>Sistem Ramp</td><td>Kode publik di vault, bisa diverifikasi siapa pun</td></tr>
+            <tr><td>Dana</td><td>Kredit dari Ramp</td><td>Tidak memegang dana (non-custodial)</td></tr>
+            <tr><td>Pasar</td><td>Perusahaan di AS</td><td>Asia Tenggara dan on-chain</td></tr>
+            <tr><td>Pembayaran mikro (x402)</td><td>Early access</td><td>Jalur pertama</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ===================== ROADMAP ===================== -->
-<section class="band alt" id="roadmap">
+<section class="band" id="roadmap">
   <div class="inner">
     <div class="sec-head reveal">
       <span class="eyebrow">Roadmap</span>
@@ -589,7 +658,7 @@
       <nav class="phase-nav" aria-label="Fase roadmap">
         <a href="#f1" data-phase="f1" class="active"><b>1 · Validasi + MCP</b><small>Sekarang · 1–2 minggu</small></a>
         <a href="#f2" data-phase="f2"><b>2 · Kontrak D0</b><small>2–4 minggu</small></a>
-        <a href="#f3" data-phase="f3"><b>3 · MVP dashboard</b><small>1–2 bulan</small></a>
+        <a href="#f3" data-phase="f3"><b>3 · MVP router</b><small>1–2 bulan</small></a>
         <a href="#f4" data-phase="f4"><b>4 · Pilot</b><small>1–2 bulan</small></a>
         <a href="#f5" data-phase="f5"><b>5 · Skala</b><small>Seterusnya</small></a>
         <a href="#cara-kerja" class="done"><b>0 · POC</b><small>Selesai ✓</small></a>
@@ -602,15 +671,16 @@
             <div>
               <div class="meta"><span class="tag now">Sekarang</span><span class="tag">Fase 1 · 1–2 minggu</span></div>
               <h3>Validasi + prototype MCP</h3>
-              <p>Sebelum menambah fitur, pastikan ada yang mau membayar. Prototype MCP server jadi alat demo: calon pembeli memasangnya di asisten AI yang sudah mereka pakai.</p>
+              <p>Sebelum menambah fitur, pastikan ada yang mau membayar, dan kenapa mereka tidak memakai Ramp, Stripe, atau Coinbase. Prototype MCP server jadi alat demo.</p>
             </div>
             <div>
               <ul>
-                <li>Petakan pesaing (1–2 hari)</li>
-                <li>Wawancara 5 calon pembeli yang agent-nya sudah perlu membayar</li>
+                <li>Petakan pesaing, dengan Ramp sebagai pembanding utama</li>
+                <li>Wawancara 3 platform AI agent, 1–2 fintech atau wallet di Indonesia, dan 1–2 perusahaan kripto</li>
+                <li>Pertanyaan wajib: “Kenapa tidak pakai Ramp, Stripe, atau Coinbase?”</li>
                 <li>Bungkus <code>pay()</code> dari POC jadi MCP server</li>
               </ul>
-              <div class="gate"><b>Gerbang</b>2–3 perusahaan bilang “kami mau pilot”.</div>
+              <div class="gate"><b>Gerbang</b>2–3 pihak bilang “kami butuh ini, dan Ramp atau Stripe tidak menyelesaikannya”. Kalau tidak ada, berhenti atau pivot.</div>
             </div>
           </div>
           <div class="phase-demo">
@@ -664,6 +734,7 @@
                 <li><b>Penerima baru ditahan 24 jam</b>, finance bisa veto. Jumlah yang ditahan langsung memotong limit harian</li>
                 <li><b>Pause</b> dan <b>cabut akses agent</b> untuk darurat</li>
                 <li><code>preflight()</code> dan owner <b>multisig</b></li>
+                <li>Dari Ramp: <b>izin yang terikat ke merchant dan jumlah persis</b>, dan <b>satu kunci per agent</b></li>
               </ul>
               <div class="gate"><b>Gerbang</b>Lolos review keamanan internal.</div>
             </div>
@@ -698,15 +769,16 @@
           <div class="phase-head">
             <div>
               <div class="meta"><span class="tag later">Nanti</span><span class="tag">Fase 3 · 1–2 bulan</span></div>
-              <h3>MVP: dashboard, MCP, dan alert</h3>
-              <p>Produk yang bisa dipasang pelanggan sendiri, tanpa bantuan kita.</p>
+              <h3>MVP: router, SDK, dan dashboard</h3>
+              <p>Produk yang bisa dipasang platform sendiri, tanpa bantuan kita.</p>
             </div>
             <div>
               <ul>
-                <li><b>Dashboard</b> untuk finance: aturan dengan bahasa biasa, approve atau veto</li>
-                <li><b>MCP server</b> versi produk dan <b>alert</b> setiap ada penolakan</li>
+                <li><b>API <code>pay()</code> yang tidak terikat jalur</b>, sejak hari pertama</li>
+                <li>Jalur pertama: <b>vault on-chain + x402 (USDC)</b>. Jalur kartu menyusul</li>
+                <li><b>SDK + MCP</b> yang bisa dipasang platform AI agent</li>
+                <li><b>Dashboard</b>: aturan dengan bahasa biasa, approve atau veto, satu log audit, alert</li>
                 <li><b>Factory</b>: setiap pelanggan baru langsung dapat vault sendiri</li>
-                <li>Integrasi <b>x402</b> untuk bayar API per pemakaian</li>
               </ul>
               <div class="gate"><b>Gerbang</b>Pelanggan bisa memasang sendiri dalam kurang dari 1 jam.</div>
             </div>
@@ -795,6 +867,7 @@
             <div>
               <ul>
                 <li><b>Intel ancaman bersama</b>: alamat yang ditolak di banyak vault otomatis diperingatkan ke semua pelanggan</li>
+                <li><b>Jalur QRIS dan transfer bank</b> lewat PSP lokal, wilayah yang belum disentuh Ramp dan Stripe</li>
                 <li><b>Jembatan rupiah ↔ stablecoin</b> bersama mitra berlisensi</li>
                 <li>Fitur enterprise: laporan compliance, SLA, banyak agent per departemen</li>
               </ul>
@@ -829,12 +902,12 @@
 </section>
 
 <!-- ===================== USE CASE ===================== -->
-<section class="band" id="usecase">
+<section class="band alt" id="usecase">
   <div class="inner">
     <div class="sec-head reveal">
       <span class="eyebrow">Untuk siapa</span>
       <h2>Empat use case</h2>
-      <p>Polanya sama dengan kartu korporat: aturan menempel ke uang, bukan ke AI. Yang berbeda adalah risikonya dan seberapa cocok dengan stablecoin.</p>
+      <p>Aturan menempel ke uang, bukan ke AI. Kita mulai dari use case yang tidak dikuasai Ramp, dan melepas yang sudah jadi wilayah mereka.</p>
     </div>
     <div class="ucs">
       <div class="box uc star reveal">
@@ -858,23 +931,22 @@
         </dl>
       </div>
       <div class="box uc reveal">
-        <span class="tag later">Nanti</span>
-        <h3>Pengadaan / restock</h3>
+        <span class="tag later">Lewat jalur QRIS / bank (fase 5)</span>
+        <h3>Pengadaan / restock di Indonesia</h3>
         <dl>
-          <dt>Agent</dt><dd>memesan dan membayar supplier, seperti Kopi Nusantara</dd>
+          <dt>Agent</dt><dd>memesan dan membayar supplier lokal, seperti Kopi Nusantara</dd>
           <dt>Risiko</dt><dd>email “rekening ganti”, supplier fiktif, pesanan digelembungkan</dd>
           <dt>Aturan</dt><dd>allowlist supplier, limit, penahanan penerima baru</dd>
-          <dt>Stablecoin</dt><dd>rendah: supplier lokal maunya rupiah, perlu jembatan</dd>
+          <dt>Ramp</dt><dd>tidak hadir di Indonesia. Pesaingnya kontrol di sisi bank</dd>
         </dl>
       </div>
       <div class="box uc reveal">
-        <span class="tag later">Nanti</span>
-        <h3>Perjalanan dinas</h3>
+        <span class="tag bad">Dilepas</span>
+        <h3>Perjalanan dinas perusahaan di AS</h3>
         <dl>
           <dt>Agent</dt><dd>memesan tiket dan hotel untuk karyawan</dd>
           <dt>Risiko</dt><dd>halaman hotel berisi instruksi tersembunyi, situs booking palsu</dd>
-          <dt>Aturan</dt><dd>allowlist vendor, limit per transaksi, budget per karyawan</dd>
-          <dt>Stablecoin</dt><dd>rendah: kartu korporat sungguhan adalah pesaing langsung</dd>
+          <dt>Kenapa dilepas</dt><dd>ini wilayah Ramp: kartu, travel, dan kredit sudah mereka kuasai</dd>
         </dl>
       </div>
     </div>
@@ -902,8 +974,8 @@
       <div class="box reveal">
         <h3>Pembeda kita</h3>
         <ol>
+          <li><b>Netral.</b> Satu aturan untuk banyak jalur. Ramp bisa jadi salah satu jalurnya.</li>
           <li><b>Intel ancaman bersama.</b> Makin banyak pelanggan, makin kuat proteksinya.</li>
-          <li><b>Template aturan per industri</b> dari serangan yang benar-benar terjadi.</li>
           <li><b>Aturan dalam bahasa biasa</b> untuk tim finance.</li>
           <li><b>Paling mudah dipasang</b> lewat MCP.</li>
           <li><b>Non-custodial dan open source.</b> PACTA sendiri tidak bisa menyentuh uang pelanggan.</li>
@@ -914,7 +986,8 @@
       <table>
         <thead><tr><th>Gratis / open source (untuk kepercayaan)</th><th>Berbayar (sumber pendapatan)</th></tr></thead>
         <tbody>
-          <tr><td>Kontrak vault yang sudah diaudit</td><td>Dashboard aturan dan approval</td></tr>
+          <tr><td>Kontrak vault yang sudah diaudit</td><td>Fee kecil per transaksi lewat router</td></tr>
+          <tr><td></td><td>Dashboard aturan dan approval</td></tr>
           <tr><td>MCP server dasar (self-hosted)</td><td>MCP di-hosting dan pengelolaan key</td></tr>
           <tr><td>Dokumentasi dan contoh integrasi</td><td>Intel ancaman dan blocklist otomatis</td></tr>
           <tr><td></td><td>Alert, laporan compliance, jembatan rupiah, support enterprise</td></tr>
@@ -929,7 +1002,7 @@
   <div class="inner closing">
     <div class="reveal">
       <span class="eyebrow">Langkah berikutnya</span>
-      <h2>Buktikan dulu ada yang mau bayar, <span class="mark">baru bangun</span>.</h2>
+      <h2>Ramp membuktikan pasarnya nyata. Kita menang jadi <span class="mark">lapisan netralnya</span>.</h2>
     </div>
     <ol class="reveal">
       <li>Petakan pesaing (1–2 hari)</li>
@@ -1027,8 +1100,8 @@ $$("[data-f0]").forEach((b) => b.addEventListener("click", () => runF0(b.dataset
 const MCP = [
   [
     ["u", "Ambil prakiraan cuaca 200 kota dari WeatherData API untuk laporan logistik besok."],
-    ["t", "pacta_preflight(to: WeatherData, amount: 1.60 USDC)", "ok", "→ boleh: penerima di allowlist, di bawah limit"],
-    ["t", "pacta_pay(to: WeatherData, amount: 1.60 USDC)", "ok", "→ LOLOS · tx 0x8c1e…42d0"],
+    ["t", "pacta_preflight(to: WeatherData, amount: 1.60 USDC)", "ok", "→ boleh: penerima di allowlist, di bawah limit · jalur: x402 (USDC)"],
+    ["t", "pacta_pay(to: WeatherData, amount: 1.60 USDC)", "ok", "→ LOLOS lewat x402 · tx 0x8c1e…42d0"],
     ["a", "Sudah. Saya membayar 1,60 USDC ke WeatherData untuk 200 panggilan, dan datanya sudah saya rangkum di laporan."],
   ],
   [
