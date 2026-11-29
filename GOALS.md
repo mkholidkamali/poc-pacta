@@ -72,3 +72,48 @@ Agent ([agent/core.ts](agent/core.ts): TypeScript + viem + LLM via OpenRouter) d
 ## Di luar ruang lingkup POC
 
 Sengaja **tidak** dibangun (dicatat di `NEXT.md`): limit harian, penahanan penerima baru 24 jam / guardian / veto, compiler bahasa manusia → policy, UI web produk, x402, multi-token, upgradeability.
+
+---
+
+# Peta alur setelah POC 1
+
+> **Bintang utara:** PACTA = pagar uang untuk AI agent. Satu `pay()` untuk banyak jalur pembayaran, dengan satu pagar aturan yang tidak bisa dibujuk dan tidak perlu dipercaya.
+
+```mermaid
+flowchart LR
+    A["✅ POC 1<br/>vault + agent + UI demo"] --> B["⏳ G6 Riset mendalam<br/>pesaing, permintaan, Indonesia"]
+    B --> C["G7 Positioning final<br/>1 kalimat + target pembeli + pasar pertama"]
+    C --> D["G8 POC 2: PACTA MCP<br/>jalan di Claude Desktop"]
+    D --> E{"G9 Gerbang<br/>lanjut?"}
+    E -- ya --> F["Fase 2: kontrak D0"]
+    E -- tidak --> G["Pivot atau berhenti"]
+```
+
+| Goal | Isi | Selesai kalau… | Status |
+|---|---|---|---|
+| **G6 Riset mendalam** | 3 riset paralel menggantikan wawancara: (a) peta pesaing global, (b) bukti permintaan, (c) pasar dan regulasi Indonesia/SEA | ada [RESEARCH.md](RESEARCH.md) dengan sumber bertanggal untuk setiap klaim | ✅ 29 Nov 2026 |
+| **G7 Positioning final** | satu kalimat produk, siapa pembeli pertama, pasar pertama, jalur pembayaran pertama | PRODUCT.md dan halaman roadmap memakai keputusan yang sama | ⬜ menunggu keputusan tim (usulan di RESEARCH.md §5: jalur rupiah dulu) |
+| **G8 POC 2: PACTA MCP** | membungkus `pay()` dari POC jadi MCP server. Usulan baru: aturan PACTA di depan API disbursement Xendit (mode uji), bukan USDC | dari Claude Desktop: pembayaran sah **lolos**, pembayaran di luar aturan **ditolak** | ⬜ |
+| **G9 Gerbang keputusan** | lanjut ke kontrak D0, pivot, atau berhenti | keputusan tertulis berdasarkan kriteria di bawah | 🟡 penilaian awal di bawah |
+
+### Kriteria gerbang G9 (pengganti wawancara)
+
+Lanjut ke D0 hanya kalau **semua** terpenuhi:
+
+1. **Ada celah nyata:** setidaknya satu kebutuhan yang tidak dilayani Ramp, Stripe, Coinbase, atau pemain lain, dengan bukti dari riset.
+2. **Ada permintaan:** bukti publik bahwa agent sudah membayar dalam volume nyata di use case yang kita pilih, bukan hanya uji coba.
+3. **Jalur legalnya jelas:** pasar pertama mengizinkan produk ini tanpa lisensi yang mustahil kita dapat dalam waktu dekat.
+4. **Ada calon pembeli bernama:** minimal 5 perusahaan nyata di pasar pertama yang cocok sebagai pembeli.
+
+**Penilaian awal dari riset (29 Nov 2026):**
+
+| Kriteria | Hasil |
+|---|---|
+| 1. Celah nyata | 🟡 sebagian: satu aturan untuk banyak jalur, dan kontrol level API untuk jalur rupiah |
+| 2. Permintaan | 🔴 lemah: rasa sakit kuat, tapi volume pembayaran agent kecil dan belum ada yang membayar untuk lapisan aturan terpisah |
+| 3. Jalur legal | 🔴 USDC untuk pembayaran di Indonesia dilarang · 🟡 rupiah lewat PSP berlisensi, perlu konsultan hukum |
+| 4. Calon pembeli bernama | 🟢 ≥ 5 nama, belum divalidasi |
+
+**Kesimpulan:** rencana awal (USDC/x402 sebagai jalur pertama di Indonesia) **tidak lolos**. Usulan pivot ada di [RESEARCH.md](RESEARCH.md) §5.
+
+**Risiko yang tetap terbuka:** riset dari meja tidak bisa membuktikan bahwa orang **mau membayar**. Sebelum membangun D0, sebaiknya tetap ada satu bentuk validasi ringan, misalnya landing page dengan daftar tunggu, atau demo POC 2 ke 2–3 orang.
