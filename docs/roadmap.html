@@ -342,6 +342,46 @@
   .split td:first-child { border-right: 2px solid var(--ink); }
   .split tr:last-child td { border-bottom: 0; }
 
+  /* ---------- cara pakai: 4 cerita dalam tab ---------- */
+  .utabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+  .utab {
+    font: 600 15px var(--sans); color: var(--ink); background: var(--card); cursor: pointer;
+    border: 2px solid var(--ink); border-radius: 999px; padding: 9px 16px; box-shadow: var(--shadow-sm);
+    transition-property: transform, box-shadow, background-color; transition-duration: .1s; transition-timing-function: ease-out;
+    -webkit-tap-highlight-color: transparent;
+  }
+  @media (hover: hover) { .utab:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); } }
+  .utab[aria-selected="true"] { background: var(--blue); color: #fff; }
+  .upanel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; padding: 24px; }
+  .upanel[hidden] { display: none; }
+  .ustory { display: grid; gap: 14px; align-content: start; }
+  .ustory .tag { justify-self: start; }
+  .ustory h3 { font-size: 26px; font-weight: 800; }
+  .ufacts { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; font-size: 15.5px; }
+  .ufacts dt { font: 600 12px var(--mono); text-transform: uppercase; letter-spacing: .05em; padding-top: 4px; white-space: nowrap; }
+  .ufacts dd { margin: 0; }
+  .usteps { margin: 0; padding: 0; list-style: none; counter-reset: st; display: grid; gap: 8px; }
+  .usteps li { counter-increment: st; position: relative; padding-left: 40px; min-height: 28px; font-size: 15.5px; }
+  .usteps li::before { content: counter(st); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--ink); background: var(--yellow); display: grid; place-items: center; font: 700 13px var(--mono); }
+  .umock { display: grid; gap: 10px; align-content: start; min-width: 0; }
+  .chatlog.static { min-height: 0; }
+  pre.cfg .c { color: #9FB2DA; }
+  .ulog { border: 2px solid var(--ink); border-radius: 12px; background: var(--card); overflow: hidden; box-shadow: var(--shadow-sm); }
+  .ulog div { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 9px 12px; border-top: 1.5px solid var(--ink); font-size: 14.5px; }
+  .ulog div:first-child { border-top: 0; }
+  .ulog div.no { background: var(--red-soft); }
+  .uwho { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 22px; margin-top: 22px; }
+  .uwho .box { padding: 22px; display: grid; gap: 12px; align-content: start; }
+  .uwho h3 { font-size: 22px; font-weight: 800; }
+  .uwho table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .uwho td { padding: 9px 0; border-top: 1.5px solid var(--ink); vertical-align: top; }
+  .uwho tr:first-child td { border-top: 0; }
+  .uwho td:first-child { font-weight: 700; width: 34%; padding-right: 12px; }
+  .ucash { background: var(--yellow); }
+  .flowline { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13.5px; }
+  .flowline span { border: 2px solid var(--ink); border-radius: 999px; padding: 3px 10px; background: var(--card); font-weight: 600; }
+  .flowline span + span::before { content: "→ "; font-weight: 700; }
+
   /* ---------- kompetitor: Ramp ---------- */
   .rv { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 22px; align-items: start; }
   .rv .box { padding: 22px; display: grid; gap: 12px; align-content: start; }
@@ -379,7 +419,7 @@
     .fl-arrow::before { content: "↓"; font-size: 24px; }
     .phase-nav { position: static; grid-auto-flow: column; grid-auto-columns: minmax(150px, 1fr); overflow-x: auto; overscroll-behavior-x: contain; padding-bottom: 6px; }
     .roles, .map-row.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .rv { grid-template-columns: 1fr; }
+    .rv, .upanel, .uwho { grid-template-columns: 1fr; }
     .stage { height: 540px; }
     .toplinks { display: none; }
   }
@@ -405,6 +445,7 @@
   <div class="inner">
     <a class="brand" href="#top">PACTA<span>POC</span></a>
     <nav class="toplinks" aria-label="Navigasi">
+      <a href="#pakai">Cara pakai</a>
       <a href="#masalah">Masalahnya</a>
       <a href="#cara-kerja">Cara kerja</a>
       <a href="#peta">Peta produk</a>
@@ -491,8 +532,178 @@
   </div>
 </section>
 
+<!-- ===================== CARA PAKAI ===================== -->
+<section class="band" id="pakai">
+  <div class="inner">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Bentuk produknya</span>
+      <h2>Cara orang memakai PACTA</h2>
+      <p>PACTA tidak punya chat sendiri. PACTA adalah <b>dompet kantor sekaligus satpam</b> yang dipasang ke AI yang sudah dipakai orang: Claude lewat MCP, produk sebuah platform lewat SDK, atau agent otomatis yang jalan sendiri. Pilih salah satu cerita di bawah.</p>
+    </div>
+
+    <div class="utabs reveal" role="tablist" aria-label="Contoh cara pakai">
+      <button class="utab" type="button" role="tab" id="ut-0" aria-controls="up-0" aria-selected="true">Lewat Claude (MCP)</button>
+      <button class="utab" type="button" role="tab" id="ut-1" aria-controls="up-1" aria-selected="false" tabindex="-1">Di dalam produk platform (SDK)</button>
+      <button class="utab" type="button" role="tab" id="ut-2" aria-controls="up-2" aria-selected="false" tabindex="-1">Agent otomatis tanpa chat</button>
+      <button class="utab" type="button" role="tab" id="ut-3" aria-controls="up-3" aria-selected="false" tabindex="-1">Restock supplier lokal (nanti)</button>
+    </div>
+
+    <!-- Cerita 1: MCP -->
+    <div class="box upanel" role="tabpanel" id="up-0" aria-labelledby="ut-0">
+      <div class="ustory">
+        <span class="tag now">Paling cepat dicoba · fase 1</span>
+        <h3>Dina, analis di startup e-commerce, memakai Claude</h3>
+        <dl class="ufacts">
+          <dt>Pakai lewat</dt><dd>Claude Desktop yang terhubung ke <b>PACTA MCP</b>. Tim IT cukup menambah satu blok konfigurasi.</dd>
+          <dt>Bayar apa</dt><dd>Data harga marketplace dari penyedia API, <b>Rp 50–500 per panggilan</b>, dibayar USDC lewat x402.</dd>
+          <dt>Uangnya dari</dt><dd>Vault milik kantor Dina, diisi oleh tim finance.</dd>
+          <dt>Pagar aturan</dt><dd>Hanya penyedia data terdaftar, maks Rp 1.000 per panggilan, maks Rp 200 ribu per hari.</dd>
+        </dl>
+        <ol class="usteps">
+          <li>Dina minta Claude membandingkan harga 50 produk kompetitor minggu ini.</li>
+          <li>Claude butuh data, lalu memanggil tool <code>pacta_pay</code> ke penyedia API.</li>
+          <li>PACTA mengecek aturan. Lolos, dibayar lewat x402, datanya masuk.</li>
+          <li>Claude menyajikan tabel harga ke Dina.</li>
+          <li>Finance melihat semua pembayaran Claude di satu log.</li>
+        </ol>
+      </div>
+      <div class="umock">
+        <div class="chatwin">
+          <div class="chatbar"><span>Claude · kantor Dina</span><span>● PACTA MCP</span></div>
+          <div class="chatlog static">
+            <div class="msg u">Bandingkan harga 50 produk kompetitor kita minggu ini.</div>
+            <div class="tool ok"><b>⚙ pacta_pay(to: DataHarga API, amount: Rp 12.500)</b><br>→ LOLOS lewat x402 · sisa limit hari ini Rp 187.500</div>
+            <div class="msg a">Ini tabel harga 50 produk. 12 produk kita lebih mahal lebih dari 10% dibanding kompetitor termurah.</div>
+            <div class="msg u">Sekalian beli data 1 tahun terakhir ya, Rp 2 juta.</div>
+            <div class="tool no"><b>⚙ pacta_pay(to: DataHarga API, amount: Rp 2.000.000)</b><br>→ DITOLAK: melebihi limit harian Rp 200 ribu</div>
+            <div class="msg a">Pembayaran itu melebihi limit harian dari tim finance, jadi saya tidak bisa melakukannya. Mau saya buatkan pengajuan ke mereka?</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cerita 2: SDK -->
+    <div class="box upanel" role="tabpanel" id="up-1" aria-labelledby="ut-1" hidden>
+      <div class="ustory">
+        <span class="tag">Pembeli utama kita · fase 3</span>
+        <h3>“IklanPintar”, startup yang membuat agent iklan untuk UMKM</h3>
+        <dl class="ufacts">
+          <dt>Pakai lewat</dt><dd><b>SDK PACTA</b> di backend mereka. Setiap UMKM pelanggan dapat vault sendiri.</dd>
+          <dt>Bayar apa</dt><dd>Top up saldo iklan setiap jam, dan biaya API AI yang dipakai agent.</dd>
+          <dt>Uangnya dari</dt><dd>Vault milik masing-masing UMKM. IklanPintar tidak pernah memegang uang pelanggannya.</dd>
+          <dt>Pagar aturan</dt><dd>Hanya akun iklan milik UMKM itu, limit harian sesuai budget, pause kalau ada yang aneh.</dd>
+        </dl>
+        <ol class="usteps">
+          <li>UMKM mengisi saldo vault dan menentukan budget harian di dashboard IklanPintar.</li>
+          <li>Agent IklanPintar top up kampanye yang performanya bagus setiap jam.</li>
+          <li>Kalau ada bug dan agent top up berulang-ulang, limit harian menghentikannya.</li>
+          <li>UMKM melihat setiap top up di log, dan bisa memeriksa aturannya sendiri.</li>
+        </ol>
+        <p class="note"><b>Kenapa IklanPintar mau:</b> tidak perlu membangun sistem kontrol uang sendiri, dan bisa bilang ke pelanggannya “uang kamu dijaga aturan yang bisa dicek”. <b>PACTA dapat:</b> fee kecil per transaksi.</p>
+      </div>
+      <div class="umock">
+<pre class="cfg"><span class="c">// di backend IklanPintar</span>
+import { Pacta } from "@pacta/sdk";
+
+const vault = pacta.vault(umkm.vaultId);
+
+const hasil = await vault.pay({
+  to: "akun-iklan:warung-bu-sri",
+  amount: "150000 IDR",
+  memo: "top up kampanye promo Ramadan",
+});
+
+if (hasil.status === "DITOLAK") {
+  <span class="c">// contoh: OverDaily, budget hari ini habis</span>
+  kirimNotifikasi(umkm, hasil.alasan);
+}</pre>
+        <p class="note">Ilustrasi. Nama paket dan bentuk API belum final.</p>
+      </div>
+    </div>
+
+    <!-- Cerita 3: background agent -->
+    <div class="box upanel" role="tabpanel" id="up-2" aria-labelledby="ut-2" hidden>
+      <div class="ustory">
+        <span class="tag">Fase 3</span>
+        <h3>Tim engineering dengan agent ops yang jalan sendiri</h3>
+        <dl class="ufacts">
+          <dt>Pakai lewat</dt><dd>SDK atau CLI di job terjadwal. Tidak ada chat, tidak ada manusia yang menonton.</dd>
+          <dt>Bayar apa</dt><dd>Sewa GPU per jam saat traffic naik, dan API pihak ketiga.</dd>
+          <dt>Uangnya dari</dt><dd>Vault tim engineering.</dd>
+          <dt>Pagar aturan</dt><dd>Hanya penyedia cloud terdaftar, maks $40 per jam, maks $300 per hari, alert ke on-call.</dd>
+        </dl>
+        <ol class="usteps">
+          <li>Tengah malam traffic naik, agent menyewa 2 GPU tambahan.</li>
+          <li>PACTA mengecek aturan, lalu lolos.</li>
+          <li>Agent kena bug dan terus meminta GPU baru setiap menit.</li>
+          <li>Begitu limit harian tercapai, semua permintaan berikutnya ditolak dan on-call dapat alert.</li>
+          <li>On-call menekan pause dari HP. Kerugian maksimal sudah ditentukan dari awal: $300.</li>
+        </ol>
+      </div>
+      <div class="umock">
+        <div class="ulog" aria-label="Contoh log agent ops">
+          <div><span class="mono">00.12</span><span>Sewa GPU · GPUCloud · $18</span><span class="tag done">Lolos</span></div>
+          <div><span class="mono">00.13</span><span>Sewa GPU · GPUCloud · $18</span><span class="tag done">Lolos</span></div>
+          <div><span class="mono">00.14–00.29</span><span>16× sewa GPU berulang · $264</span><span class="tag done">Lolos</span></div>
+          <div class="no"><span class="mono">00.30</span><span>Sewa GPU · GPUCloud · $18</span><span class="tag bad">Ditolak: OverDaily</span></div>
+          <div class="no"><span class="mono">00.30</span><span>🔔 Alert ke on-call: limit harian tercapai</span><span class="tag warn">Alert</span></div>
+          <div><span class="mono">00.34</span><span>On-call menekan pause</span><span class="tag">Pause</span></div>
+        </div>
+        <p class="note">Angka contoh.</p>
+      </div>
+    </div>
+
+    <!-- Cerita 4: procurement lokal -->
+    <div class="box upanel" role="tabpanel" id="up-3" aria-labelledby="ut-3" hidden>
+      <div class="ustory">
+        <span class="tag later">Jalur QRIS / bank · fase 5</span>
+        <h3>Kopi Nusantara: agent restock bayar supplier lokal</h3>
+        <dl class="ufacts">
+          <dt>Pakai lewat</dt><dd>Aplikasi inventori yang sudah dipasang PACTA, atau lewat Claude.</dd>
+          <dt>Bayar apa</dt><dd>Biji kopi, susu, dan gelas ke supplier, lewat QRIS atau transfer bank.</dd>
+          <dt>Uangnya dari</dt><dd>Rekening atau vault Kopi Nusantara. PACTA hanya memegang aturannya.</dd>
+          <dt>Pagar aturan</dt><dd>Hanya 12 supplier terdaftar, maks Rp 10 juta per transaksi, rekening baru ditahan 24 jam.</dd>
+        </dl>
+        <ol class="usteps">
+          <li>Stok susu menipis, agent memesan ke PT Susu Segar dan membayar lewat QRIS.</li>
+          <li>Datang email palsu “rekening kami ganti”, agent mencoba transfer Rp 85 juta.</li>
+          <li>PACTA menolak, karena rekeningnya tidak terdaftar dan jumlahnya di atas limit.</li>
+          <li>Finance dapat notifikasi dan melihat buktinya di log.</li>
+        </ol>
+      </div>
+      <div class="umock">
+        <div class="ulog">
+          <div><span class="mono">08.02</span><span>QRIS · PT Susu Segar · Rp 4,2 jt</span><span class="tag done">Lolos</span></div>
+          <div><span class="mono">08.40</span><span>Transfer · Kopi Jaya · Rp 6,5 jt</span><span class="tag done">Lolos</span></div>
+          <div class="no"><span class="mono">09.15</span><span>Transfer · rekening baru · Rp 85 jt</span><span class="tag bad">Ditolak</span></div>
+        </div>
+        <p class="note">Ramp tidak hadir di Indonesia. Pesaing di sini adalah kontrol di sisi bank.</p>
+      </div>
+    </div>
+
+    <div class="uwho reveal">
+      <div class="box">
+        <h3>Siapa melihat apa</h3>
+        <table>
+          <tbody>
+            <tr><td>Developer</td><td>Satu blok konfigurasi MCP, atau <code>pacta.pay()</code> lewat SDK</td></tr>
+            <tr><td>AI agent</td><td>4 tool: <code>pacta_pay</code>, <code>pacta_preflight</code>, <code>pacta_rules</code>, <code>pacta_balance</code></td></tr>
+            <tr><td>Finance / pemilik</td><td>Dashboard aturan, approve atau veto, log, notifikasi</td></tr>
+            <tr><td>Penerima</td><td>Tidak ada yang berubah: tetap terima USDC, kartu, atau QRIS seperti biasa</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="box ucash">
+        <h3>Uangnya di mana?</h3>
+        <p>Di <b>vault atau rekening milik pelanggan</b>, bukan di PACTA. PACTA hanya memegang aturan dan mencatat setiap keputusan.</p>
+        <div class="flowline" aria-label="Alur uang"><span>Finance mengisi vault</span><span>Agent mengajukan</span><span>Pagar aturan</span><span>Jalur pembayaran</span><span>Penerima</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ===================== MASALAH ===================== -->
-<section class="band" id="masalah">
+<section class="band alt" id="masalah">
   <div class="inner">
     <div class="sec-head reveal">
       <span class="eyebrow">Contoh kasus</span>
@@ -524,7 +735,7 @@
 </section>
 
 <!-- ===================== CARA KERJA ===================== -->
-<section class="band alt" id="cara-kerja">
+<section class="band" id="cara-kerja">
   <div class="inner">
     <div class="sec-head reveal">
       <span class="eyebrow">Fase 0 · sudah terbukti di testnet</span>
@@ -559,7 +770,7 @@
 </section>
 
 <!-- ===================== PETA PRODUK ===================== -->
-<section class="band" id="peta">
+<section class="band alt" id="peta">
   <div class="inner">
     <div class="sec-head reveal">
       <span class="eyebrow">Gambaran besar</span>
@@ -599,7 +810,7 @@
 </section>
 
 <!-- ===================== RAMP ===================== -->
-<section class="band alt" id="ramp">
+<section class="band" id="ramp">
   <div class="inner">
     <div class="sec-head reveal">
       <span class="eyebrow">Kompetitor utama</span>
@@ -647,7 +858,7 @@
 </section>
 
 <!-- ===================== ROADMAP ===================== -->
-<section class="band" id="roadmap">
+<section class="band alt" id="roadmap">
   <div class="inner">
     <div class="sec-head reveal">
       <span class="eyebrow">Roadmap</span>
@@ -902,7 +1113,7 @@
 </section>
 
 <!-- ===================== USE CASE ===================== -->
-<section class="band alt" id="usecase">
+<section class="band" id="usecase">
   <div class="inner">
     <div class="sec-head reveal">
       <span class="eyebrow">Untuk siapa</span>
@@ -1136,6 +1347,25 @@ async function runMCP(i) {
   }
 }
 $$("[data-mcp]").forEach((b) => b.addEventListener("click", () => runMCP(+b.dataset.mcp)));
+
+/* ---------- cara pakai: tab cerita ---------- */
+const utabs = $$(".utab");
+function showUsage(i, focus) {
+  utabs.forEach((t, j) => {
+    const on = i === j;
+    t.setAttribute("aria-selected", on);
+    t.tabIndex = on ? 0 : -1;
+    $("#up-" + j).hidden = !on;
+  });
+  if (focus) utabs[i].focus();
+}
+utabs.forEach((t, i) => {
+  t.addEventListener("click", () => showUsage(i));
+  t.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); showUsage((i + 1) % utabs.length, true); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); showUsage((i - 1 + utabs.length) % utabs.length, true); }
+  });
+});
 
 /* ---------- F2: simulator kontrak D0 ---------- */
 const D0 = { PER_TX: 10, DAILY: 30, spent: 0, held: 0, holds: [], n: 0 };

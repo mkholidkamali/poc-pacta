@@ -94,6 +94,47 @@ Vault adalah satu-satunya bagian di blockchain, dan bagian itu kita buka (open s
 
 ---
 
+## Cara orang memakai PACTA
+
+PACTA tidak punya chat sendiri. PACTA adalah **dompet kantor sekaligus satpam** yang dipasang ke AI yang sudah dipakai orang.
+
+### 1. Lewat Claude (MCP) — paling cepat dicoba, fase 1
+- **Siapa:** Dina, analis di startup e-commerce, memakai Claude Desktop.
+- **Pakai lewat:** PACTA MCP. Tim IT menambah satu blok konfigurasi.
+- **Bayar apa:** data harga marketplace dari penyedia API, Rp 50–500 per panggilan, USDC lewat x402.
+- **Alur:** Dina minta perbandingan harga → Claude memanggil `pacta_pay` → PACTA cek aturan → bayar → Claude menyajikan tabel → finance melihat log.
+- **Kalau Dina minta beli data Rp 2 juta:** ditolak karena melebihi limit harian Rp 200 ribu, dan Claude menawarkan pengajuan ke finance.
+
+### 2. Di dalam produk platform (SDK) — pembeli utama, fase 3
+- **Siapa:** "IklanPintar", startup yang membuat agent iklan untuk UMKM.
+- **Pakai lewat:** SDK PACTA di backend mereka. Setiap UMKM pelanggan dapat vault sendiri.
+- **Bayar apa:** top up saldo iklan setiap jam, dan biaya API AI.
+- **Nilai untuk platform:** tidak perlu membangun kontrol uang sendiri, dan bisa menjanjikan "uang kamu dijaga aturan yang bisa dicek". PACTA dapat fee kecil per transaksi.
+
+### 3. Agent otomatis tanpa chat — fase 3
+- **Siapa:** tim engineering dengan agent ops yang jalan terjadwal.
+- **Bayar apa:** sewa GPU per jam saat traffic naik, dan API pihak ketiga.
+- **Skenario:** agent kena bug dan terus menyewa GPU → begitu limit harian tercapai, semua permintaan ditolak dan on-call dapat alert → on-call menekan pause. Kerugian maksimal sudah ditentukan dari awal.
+
+### 4. Restock supplier lokal — jalur QRIS/bank, fase 5
+- **Siapa:** Kopi Nusantara, agent restock membayar supplier lewat QRIS atau transfer bank.
+- **Skenario:** email palsu "rekening ganti" Rp 85 juta ditolak, karena rekeningnya tidak terdaftar dan jumlahnya di atas limit.
+
+### Siapa melihat apa
+
+| Pihak | Yang mereka lihat |
+|---|---|
+| Developer | Satu blok konfigurasi MCP, atau `pacta.pay()` lewat SDK |
+| AI agent | 4 tool: `pacta_pay`, `pacta_preflight`, `pacta_rules`, `pacta_balance` |
+| Finance / pemilik | Dashboard aturan, approve atau veto, log, notifikasi |
+| Penerima | Tidak ada yang berubah: tetap terima USDC, kartu, atau QRIS seperti biasa |
+
+**Uangnya di mana?** Di vault atau rekening milik pelanggan, bukan di PACTA. Alurnya: finance mengisi vault → agent mengajukan → pagar aturan → jalur pembayaran → penerima.
+
+Versi interaktifnya ada di bagian "Cara pakai" di [docs/roadmap.html](docs/roadmap.html).
+
+---
+
 ## Kenapa orang akan pakai
 
 1. **Membuka nilai agent yang sekarang terkunci.** Perusahaan sudah investasi di AI agent, tapi agent-nya cuma bisa "menyarankan", lalu manusia yang membayar. PACTA membuat agent bisa benar-benar menyelesaikan pekerjaannya.
