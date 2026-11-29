@@ -224,6 +224,52 @@ Membuka kontraknya **tidak merugikan kita**. Justru itu yang membuat orang perca
 
 ---
 
+## Kompetitor utama: Ramp
+
+Ramp ([ramp.com](https://ramp.com)) adalah platform kartu korporat di AS: 85.000+ pelanggan, valuasi $60 miliar (Okt 2026), dan pendapatan tahunan sekitar $2 miliar. Mereka sudah membuktikan pasar ini nyata, jadi kita jadikan inspirasi sekaligus pembanding.
+
+### Yang dijual Ramp
+
+1. **Kartu korporat.** Gratis, kartu fisik dan virtual tanpa batas, dengan limit dan kunci ke vendor tertentu.
+2. **Expense management.** Struk otomatis, reimburse karyawan.
+3. **Bill pay.** Bayar tagihan vendor lewat ACH, wire, cek, atau stablecoin.
+4. **Procurement.** Alur pengajuan dan approval pembelian.
+5. **Akuntansi otomatis.** Sinkron ke QuickBooks, NetSuite, dan sejenisnya.
+6. **Treasury.** Rekening giro dan investasi.
+7. **Ramp Intelligence.** AI yang meninjau pengeluaran, mendeteksi fraud, dan menegakkan kebijakan.
+8. **Ramp for Agents.** Kartu sekali pakai untuk AI agent, lewat MCP dan CLI, plus x402 (early access).
+9. **Router.com.** Gateway model AI, mirip OpenRouter (Agustus 2026).
+
+**Cara mereka cari uang:** kartu gratis, lalu fee transaksi dan langganan Plus ($15/user/bulan).
+
+### Yang kita contek dari Ramp
+
+- Produk inti gratis sebagai pintu masuk, uangnya dari lapisan di atasnya
+- Data dari semua pelanggan sebagai moat (bagi kita: intel ancaman bersama)
+- Satu kunci per agent yang terikat ke manusia sponsor
+- Izin yang terikat ke merchant dan jumlah persis
+- Distribusi lewat MCP dan skill
+
+### Yang kita buat (PACTA)
+
+1. **Vault on-chain.** Pagar aturan yang tidak bisa dibujuk: allowlist, limit, penahanan penerima baru, pause.
+2. **Satu `pay()` untuk agent**, lewat MCP dan SDK.
+3. **Router jalur pembayaran.** Mulai dari x402 + USDC, lalu QRIS dan bank lokal.
+4. **Satu aturan dan satu log audit** untuk semua jalur.
+5. **Dashboard** untuk atur aturan dan approve/veto.
+6. **Intel ancaman bersama.** Blocklist dari semua pelanggan.
+
+### Bedanya dengan Ramp
+
+- **Netral:** Ramp bisa jadi salah satu jalur kita, seperti OpenRouter memakai OpenAI.
+- **Bisa diverifikasi:** aturan di vault dijalankan kode publik, bukan oleh satu perusahaan.
+- **Tidak memegang dana:** tanpa lisensi pembiayaan.
+- **Fokus:** Asia Tenggara dan on-chain, wilayah yang belum disentuh Ramp.
+
+Catatan: jaminan "tidak bisa dibujuk" hanya penuh di jalur on-chain. Di jalur kartu dan bank, aturannya dijalankan server kita dan penerbit kartu.
+
+---
+
 ## Cara menjualnya
 
 ### Siapa pembelinya
