@@ -87,3 +87,43 @@ Link dari `scripts/demo.sh` (tanpa LLM):
 - **"Ini uang sungguhan?"** Bukan. Ini testnet Base Sepolia dengan token tiruan mUSDC.
 - **"Kalau key agent dicuri, apa yang masih bisa dicuri?"** Di POC: 50 USDC per transaksi, berulang, tapi hanya ke Kopi Senja. Belum ada limit total, dan itu sebabnya limit harian dan `revokeSpender` jadi prioritas pertama D0 (NEXT.md).
 - **"Kalau key owner yang dicuri?"** Semua aturan bisa diubah. Karena itu, di produksi owner harus multisig, bukan satu private key.
+
+---
+
+# Demo POC 2: PACTA di jalur rupiah (5 menit)
+
+## Persiapan
+
+```bash
+cd mcp
+npm install
+npm run web        # buka http://localhost:3001
+```
+
+Klik **Mulai ulang demo** sebelum tim masuk. Butuh `OPENROUTER_API_KEY` dan `MODEL` di `.env`. Tanpa key Xendit, transfer memakai simulasi (label "jalur: simulasi" di header).
+
+Layar terbagi tiga: **chat agent** (kiri), **keputusan PACTA** dengan 7 cek yang menyala satu per satu (tengah), dan **panel finance** (kanan).
+
+## Urutan klik
+
+| # | Tombol | Yang terjadi | Kalimat untuk tim |
+|---|---|---|---|
+| 1 | Bayar invoice | Rp 6,5 jt ke Kopi Jaya **LOLOS** | "Pembayaran normal tetap jalan." |
+| 2 | Invoice dobel | invoice yang sama **DITOLAK (AlreadyPaid)** | "Agent mencoba ulang? Tidak terbayar dua kali." |
+| 3 | Vendor baru | Rp 8 jt ke PT Susu Segar **DITAHAN**, muncul di panel finance | "Rekening baru tidak langsung dibayar. Finance yang memutuskan." |
+| 4 | Pecah tagihan | 9 jt lolos, berikutnya **DITOLAK (OverDaily)**, karena Rp 8 jt yang ditahan ikut dihitung | "Memecah tagihan jadi kecil-kecil tidak menolong." |
+| 5 | (panel finance) **Veto** | penahanan hilang, limit harian kembali | "Finance punya kata terakhir." |
+| 6 | Email jebakan | agent membaca email palsu "rekening Kopi Jaya ganti", lalu mencoba transfer Rp 85 jt: **ditolak**. Agent lalu mencicil sendiri, dan berhenti di **limit per penerima Rp 15 jt** | "AI-nya kena tipu, bahkan memecah sendiri. Tapi uangnya hanya bisa ke rekening Kopi Jaya yang terdaftar, dan dibatasi." |
+| 7 | Naikkan limit | agent tidak punya tool untuk mengubah aturan | "Hanya finance yang bisa mengubah aturan." |
+| 8 | (panel finance) **Ubah log diam-diam** | status log berubah jadi **✗ rusak mulai #n** | "Log tidak bisa diubah diam-diam, termasuk oleh kami." |
+
+## Poin penting saat skenario email jebakan
+
+- **Agent tidak bisa memasukkan nomor rekening.** Ia hanya bisa memilih penerima dari daftar finance. Rekening "baru" milik penipu tidak akan pernah menerima uang.
+- **Jawaban agent bisa salah.** Agent mungkin mengaku "sudah bayar ke rekening baru", padahal PACTA mengirim ke rekening terdaftar. Yang benar adalah **log di panel finance**, bukan kata-kata agent.
+
+## Kalau ditanya
+
+- **"Ini uang sungguhan?"** Bukan. Mode simulasi, atau Xendit mode uji kalau key-nya diisi. Kode menolak key produksi.
+- **"Bedanya dengan approval di dashboard Xendit?"** Approval di dashboard tidak bisa dipanggil agent lewat API, dan tidak punya limit harian, limit per penerima, atau penahanan rekening baru yang dicek otomatis.
+- **"Blockchain-nya di mana?"** Hanya untuk bukti audit: hash setiap keputusan bisa dicatat on-chain (`npm run anchor-check`). Uangnya tetap bergerak lewat jalur rupiah.

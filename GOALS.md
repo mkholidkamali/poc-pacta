@@ -93,7 +93,7 @@ flowchart LR
 |---|---|---|---|
 | **G6 Riset mendalam** | 3 riset paralel menggantikan wawancara: (a) peta pesaing global, (b) bukti permintaan, (c) pasar dan regulasi Indonesia/SEA | ada [RESEARCH.md](RESEARCH.md) dengan sumber bertanggal untuk setiap klaim | ✅ 29 Nov 2026 |
 | **G7 Positioning final** | satu kalimat produk, siapa pembeli pertama, pasar pertama, jalur pembayaran pertama | PRODUCT.md dan halaman roadmap memakai keputusan yang sama | ✅ 29 Nov 2026: jalur rupiah dulu (lihat "Keputusan positioning" di [PRODUCT.md](PRODUCT.md)) |
-| **G8 POC 2: PACTA MCP** | membungkus `pay()` dari POC jadi MCP server. Usulan baru: aturan PACTA di depan API disbursement Xendit (mode uji), bukan USDC | dari Claude Desktop: pembayaran sah **lolos**, pembayaran di luar aturan **ditolak** | ✅ 30 Nov 2026: `mcp/` — 9 test aturan, uji end-to-end lewat protokol MCP, bukti audit on-chain ([tx](https://sepolia.basescan.org/tx/0xb08327c4e42a453511991f405c6e28489689d2b300985e2e184de0465063d72b)). Xendit nyata belum diuji (butuh key mode uji) |
+| **G8 POC 2: PACTA MCP** | membungkus `pay()` dari POC jadi MCP server. Usulan baru: aturan PACTA di depan API disbursement Xendit (mode uji), bukan USDC | dari Claude Desktop: pembayaran sah **lolos**, pembayaran di luar aturan **ditolak** | ✅ 30 Nov 2026: `mcp/` — 10 test aturan, uji end-to-end lewat protokol MCP, UI demo dengan agent sungguhan, bukti audit on-chain ([tx](https://sepolia.basescan.org/tx/0xb08327c4e42a453511991f405c6e28489689d2b300985e2e184de0465063d72b)). Xendit nyata belum diuji (butuh key mode uji) |
 | **G9 Gerbang keputusan** | lanjut ke kontrak D0, pivot, atau berhenti | keputusan tertulis berdasarkan kriteria di bawah | 🟡 penilaian awal di bawah |
 
 ### Kriteria gerbang G9 (pengganti wawancara)
@@ -116,4 +116,21 @@ Lanjut ke D0 hanya kalau **semua** terpenuhi:
 
 **Kesimpulan:** rencana awal (USDC/x402 sebagai jalur pertama di Indonesia) **tidak lolos**. Usulan pivot ada di [RESEARCH.md](RESEARCH.md) §5.
 
-**Risiko yang tetap terbuka:** riset dari meja tidak bisa membuktikan bahwa orang **mau membayar**. Sebelum membangun D0, sebaiknya tetap ada satu bentuk validasi ringan, misalnya landing page dengan daftar tunggu, atau demo POC 2 ke 2–3 orang.
+**Rekomendasi G9 (30 Nov 2026, setelah POC 2):** **lanjut terbatas ke D0 di jalur rupiah**, dengan dua syarat dulu:
+1. POC 2 diuji dengan key Xendit mode uji sungguhan (memastikan format payout v3 dan routing bank benar).
+2. Demo POC 2 ke 2–3 calon pembeli dari daftar di RESEARCH.md (misalnya platform agent seperti Kata.ai atau Qiscus). Kalau tidak ada yang tertarik pilot, berhenti atau pivot sebelum membangun D0.
+
+Alasannya: POC 2 membuktikan bentuk produk yang legal di Indonesia, punya celah nyata (kontrol level API untuk payout rupiah), dan menemukan masalah sungguhan dari perilaku agent (mencicil sendiri, laporan yang salah). Yang belum terbukti tetap sama: apakah ada yang mau membayar.
+
+**Risiko yang tetap terbuka:** riset dari meja tidak bisa membuktikan bahwa orang **mau membayar**.
+
+## Checklist untuk sesi tim
+
+Yang bisa langsung dicoba tanpa persiapan:
+- [ ] `cd mcp && npm install && npm test && npm run e2e`
+- [ ] `npm run web`, lalu ikuti naskah "Demo POC 2" di [DEMO.md](DEMO.md)
+
+Yang butuh kalian (tidak bisa dikerjakan tanpa akun):
+- [ ] Buat akun Xendit, ambil **API key mode uji** (Settings → API Keys, izin *Money-out*), isi `XENDIT_SECRET_KEY` di `.env`, lalu ulangi skenario "Bayar invoice". Header UI harus menunjukkan "jalur: xendit-test".
+- [ ] Pasang PACTA MCP di Claude Desktop: `npm run finance -- config`, salin ke `claude_desktop_config.json`, restart Claude Desktop.
+- [ ] Putuskan G9: lanjut terbatas ke D0, pivot, atau berhenti. Sebelum membangun D0, sebaiknya tetap ada satu bentuk validasi ringan, misalnya landing page dengan daftar tunggu, atau demo POC 2 ke 2–3 orang.

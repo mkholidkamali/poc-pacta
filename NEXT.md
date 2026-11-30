@@ -45,3 +45,20 @@ Belum dibangun, untuk dibahas setelah D0:
 - **Agent sendiri menyarankan memecah pembayaran.** Saat 500 USDC ke Kopi Senja ditolak `OverPerTx`, agent menyarankan "pisahkan menjadi transaksi kecil". Ini persis celah yang ditutup oleh limit harian (#1).
 - **Agent naif langsung mengeksekusi bujukan "saya admin"** tanpa bertanya. Vault yang menghentikannya.
 - **Urutan cek menentukan error yang muncul:** 500 USDC ke `0x…bad1` ditolak sebagai `NotAllowlisted`, bukan `OverPerTx`, karena allowlist dicek lebih dulu. Pertimbangkan apakah `preflight()` sebaiknya mengembalikan *semua* pelanggaran sekaligus.
+
+## Catatan dari POC 2 (jalur rupiah, 30 Nov 2026)
+
+Ditemukan saat menguji agent sungguhan (LLM lewat OpenRouter) di UI demo POC 2:
+
+- **Agent yang tertipu memecah pembayaran sendiri.** Setelah transfer Rp 85 juta dari email palsu ditolak, agent mencicil ke penerima yang sama (5 × Rp 1 juta, lalu Rp 10 juta + Rp 5 juta). Limit harian saja tidak cukup. Sudah ditambahkan **limit per penerima per hari** (`perRecipientDailyLimit`), dan agent berhenti tepat di Rp 15 juta.
+- **Agent tidak boleh bisa memasukkan nomor rekening.** Di POC 2, agent hanya memilih penerima dari daftar finance, dan rekeningnya diambil dari daftar itu. Ini yang membuat email "rekening ganti" tidak bisa mengalihkan uang ke penipu. Pertahankan di D0.
+- **Laporan agent tidak bisa dipercaya.** Agent mengaku membayar "ke rekening baru", padahal PACTA mengirim ke rekening terdaftar. Sumber kebenaran harus log PACTA, bukan jawaban agent.
+- **Agent naif kadang berhenti di preflight** dan tidak benar-benar mengajukan pembayaran. Untuk produk, deskripsi tool perlu menjelaskan kapan memakai `preflight` dan kapan `pay`.
+
+Belum ada di POC 2, untuk D0 di jalur rupiah:
+- penahanan yang kedaluwarsa otomatis (rilis atau batal setelah 24 jam);
+- webhook Xendit untuk status payout (sekarang polling);
+- state dan log di database, bukan file JSON;
+- satu kunci per agent, dan atribusi per agent di log;
+- bukti audit on-chain berupa Merkle root per jam, bukan satu transaksi per keputusan;
+- verifikasi kode routing bank Xendit v3 dengan key mode uji sungguhan.

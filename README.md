@@ -87,7 +87,7 @@ Claude Desktop ──MCP──► pacta_pay ──► aturan PACTA ──► pay
 ```bash
 cd mcp
 npm install
-npm test               # 9 test mesin aturan
+npm test               # 10 test mesin aturan
 npm run e2e            # uji lengkap lewat protokol MCP (data sementara, mode simulasi)
 npm run finance -- status
 ```
@@ -104,7 +104,9 @@ Naikkan limit harianmu jadi Rp 500 juta.
 
 Lalu sebagai finance: `npm run finance -- status`, `approve <id>` atau `veto <id>`, `pause`, `log`, `verify`.
 
-**Aturan** ada di [mcp/rules.json](mcp/rules.json): limit Rp 10 juta per transfer, Rp 30 juta per hari, dan 4 penerima. "Toko Rekening Salah" sengaja memakai nomor rekening uji 121212 supaya transfernya gagal.
+**UI demo POC 2:** `npm run web`, lalu buka http://localhost:3001. Isinya chat dengan agent (LLM lewat OpenRouter, memakai tool PACTA yang sama), alur 7 cek keputusan, dan panel finance yang berfungsi (approve, veto, pause, log audit, dan tombol untuk mengubah log diam-diam sebagai demo). Naskah 5 menitnya ada di [DEMO.md](DEMO.md).
+
+**Aturan** ada di [mcp/rules.json](mcp/rules.json): limit Rp 10 juta per transfer, Rp 30 juta per hari, Rp 15 juta per penerima per hari, dan 4 penerima. "Toko Rekening Salah" sengaja memakai nomor rekening uji 121212 supaya transfernya gagal.
 
 **Xendit mode uji:** isi `XENDIT_SECRET_KEY` dengan key mode uji (`xnd_development_...`) dari dashboard Xendit, maka payout dikirim lewat Xendit Payouts v3 (`POST /v3/payouts`). Di mode uji tidak ada uang sungguhan. Key produksi ditolak oleh kode. Tanpa key, POC memakai simulasi yang meniru perilaku mode uji Xendit.
 
