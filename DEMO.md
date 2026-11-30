@@ -127,3 +127,26 @@ Layar terbagi tiga: **chat agent** (kiri), **keputusan PACTA** dengan 7 cek yang
 - **"Ini uang sungguhan?"** Bukan. Mode simulasi, atau Xendit mode uji kalau key-nya diisi. Kode menolak key produksi.
 - **"Bedanya dengan approval di dashboard Xendit?"** Approval di dashboard tidak bisa dipanggil agent lewat API, dan tidak punya limit harian, limit per penerima, atau penahanan rekening baru yang dicek otomatis.
 - **"Blockchain-nya di mana?"** Hanya untuk bukti audit: hash setiap keputusan bisa dicatat on-chain (`npm run anchor-check`). Uangnya tetap bergerak lewat jalur rupiah.
+
+---
+
+# Presentasi ke tim: walkthrough halaman roadmap (15–20 menit)
+
+Bahan utama: [docs/roadmap.html](docs/roadmap.html), versi online di artifact Claude. Halamannya sudah disusun per bab, jadi cukup scroll dari atas ke bawah. Menu di atas bisa dipakai untuk lompat.
+
+| Bab | Waktu | Yang disampaikan | Yang diklik |
+|---|---|---|---|
+| Hero | 0:30 | "Pagar uang untuk AI agent. POC 1 dan 2 sudah selesai, sekarang kita di gerbang G9." | — |
+| 1 · Masalah | 1:30 | Email "rekening ganti" Rp 85 juta. Agent percaya, uang hilang. | — |
+| 2 · Ide | 1:00 | AI boleh dibujuk, aturan tidak. Finance mengatur, agent mengajukan, PACTA memeriksa. | — |
+| 3 · Bukti | 3:00 | POC 1: vault di testnet menolak transaksi. POC 2: agent sungguhan, 7 cek, log berantai hash. | 3 tombol simulasi vault, link Basescan. Kalau ada waktu, buka demo POC 2 di localhost:3001 |
+| 4 · Temuan riset | 2:00 | Fitur pagar sudah komoditas, stablecoin tidak boleh untuk membayar di Indonesia, jadi kita belok ke rupiah. Celahnya: kontrol lewat API di jalur rupiah. | — |
+| 5 · Ramp | 2:00 | Ramp membuktikan pasarnya ada ($60 miliar). Kita ambil satu potong (Ramp for Agents), bawa ke rupiah, dan buat netral. | Tabel per fitur |
+| 6 · Produk | 2:00 | Siapa memegang apa: agent dan uang milik perusahaan, PACTA jadi satpam. 4 tool MCP. | Kartu 4 tool |
+| 7 · Cara pakai | 1:30 | Dua pintu: MCP (tanpa coding) dan SDK/API (developer). | Tab 4 cerita |
+| 8 · Use case | 1:00 | Mulai dari payout vendor di Indonesia. | — |
+| 9 · Kenapa kita | 1:30 | Kenapa beli kalau bisa bikin sendiri. | — |
+| 10 · Roadmap | 2:00 | Fase 1 selesai, sekarang di G9. D0 hanya kalau ada yang mau pilot. | Simulator D0, dashboard mockup |
+| 11 · Langkah berikutnya | 1:00 | Minta keputusan: siapa menghubungi calon pilot, kapan. | — |
+
+**Tutup dengan pertanyaan G9:** lanjut ke D0, pivot, atau berhenti? Lihat [GOALS.md](GOALS.md).
