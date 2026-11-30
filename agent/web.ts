@@ -40,6 +40,10 @@ createServer(async (req, res) => {
       res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
       return res.end(await readFile(html));
     }
+    if (req.method === "GET" && req.url === "/presentasi") {
+      res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+      return res.end(await readFile(new URL("../docs/roadmap.html", import.meta.url)));
+    }
     if (req.method === "GET" && req.url === "/api/state") {
       res.writeHead(200, { "content-type": "application/json" });
       return res.end(JSON.stringify(await readState()));

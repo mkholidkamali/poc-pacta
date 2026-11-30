@@ -412,11 +412,37 @@
   .find .tag { justify-self: start; }
   .find.star { grid-column: span 2; background: var(--blue-soft); }
   .fnum { position: absolute; right: 16px; top: 16px; width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--ink); background: var(--yellow); display: grid; place-items: center; font: 800 18px var(--display); }
-  .pivot { margin-top: 22px; margin-bottom: 14px; padding: 20px 22px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.4fr); gap: 18px; align-items: center; background: var(--yellow); }
-  .pivot .eyebrow { color: var(--ink); }
-  .pivot p { margin-top: 6px; }
-  .pivot .was { text-decoration: line-through; text-decoration-thickness: 2px; }
-  .pv-arrow { font: 700 34px/1 var(--mono); }
+  .fgroup { display: block; margin-bottom: 12px; }
+  .mkt { margin-top: 36px; margin-bottom: 14px; }
+  .mpanel { display: grid; gap: 18px; }
+  .mpanel[hidden] { display: none; }
+  .finds.two { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  .finds.two .find.star { grid-column: auto; }
+  .mconc { padding: 18px 22px; background: var(--yellow); }
+  .both { margin-top: 18px; border: 2px dashed var(--ink); border-radius: 12px; padding: 12px 16px; background: var(--card); }
+
+  /* ---------- coba di laptop ---------- */
+  .runlocal { margin-top: 22px; padding: 22px; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 18px 22px; align-items: start; }
+  .rl-head { display: grid; gap: 8px; }
+  .rl-head h3 { font-size: 24px; font-weight: 800; }
+  .runbtns { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; }
+
+  /* ---------- blockchain dipakai di mana ---------- */
+  .chain { margin-top: 28px; padding: 22px; display: grid; gap: 18px; }
+  .chain-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .cuse { border: 2px solid var(--ink); border-radius: 12px; padding: 14px; background: var(--band); display: grid; gap: 8px; align-content: start; font-size: 15px; }
+  .cuse .tag { justify-self: start; }
+  .cuse h4 { margin: 0; font: 800 20px/1.2 var(--display); }
+  .cuse.no { background: var(--card); border-style: dashed; }
+  .cuse ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+  .chainsim { border-top: 2.5px solid var(--ink); padding-top: 16px; display: grid; gap: 12px; }
+  .links { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  .lk { border: 2px solid var(--ink); border-radius: 10px; padding: 8px 10px; background: var(--card); display: grid; gap: 3px; font-size: 14px; position: relative; }
+  .lk .hx { font: 12.5px var(--mono); color: var(--mute); overflow-wrap: anywhere; }
+  .lk.bad { background: var(--red-soft); border-color: var(--red); }
+  .lk.bad .hx { color: var(--red-ink); }
+  .lk.anchor { background: var(--navy); color: #fff; }
+  .lk.anchor .hx { color: #C9D2E8; }
 
   /* ---------- bukti POC 2 ---------- */
   .proof2 { margin-top: 32px; padding: 22px; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 22px; }
@@ -487,8 +513,8 @@
     .roles, .map-row.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .rv, .upanel, .uwho, .proof2, .tpanel { grid-template-columns: 1fr; }
     .finds, .tcards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .pivot { grid-template-columns: 1fr; }
-    .pv-arrow { rotate: 90deg; justify-self: start; }
+    .runlocal, .chain-grid, .finds.two { grid-template-columns: 1fr; }
+    .links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .stage { height: 540px; }
     .toplinks { display: none; }
   }
@@ -536,7 +562,7 @@
     <div>
       <span class="tag now kicker">POC 1 &amp; 2 selesai · menunggu keputusan G9</span>
       <h1>Pagar uang <span class="mark">untuk AI agent</span>.</h1>
-      <p class="lead">Untuk AI agent yang memegang uang perusahaan: limit, allowlist, dan penahanan rekening baru di depan <b>transfer bank dan e-wallet</b>. Melindungi dari agent yang <b>kebablasan atau ditipu</b>, dengan jejak keputusan yang bisa diverifikasi. Mulai dari Indonesia.</p>
+      <p class="lead">Untuk AI agent yang memegang uang perusahaan: limit, allowlist, dan penahanan rekening baru di depan <b>transfer bank dan e-wallet</b>. Melindungi dari agent yang <b>kebablasan atau ditipu</b>, dengan jejak keputusan yang bisa diverifikasi. Rupiah untuk Indonesia, USDC untuk pasar global.</p>
       <div class="cta">
         <a class="btn" href="#masalah">Mulai dari masalahnya</a>
         <a class="btn white" href="#roadmap">Lihat roadmap</a>
@@ -554,9 +580,9 @@
       <div class="float box h-rails" data-speed="0.04">
         <span class="h-label">Jalur dipilih otomatis</span>
         <div class="rail on"><b>Transfer bank</b><span class="tag done">Dipakai</span></div>
+        <div class="rail"><b>USDC</b><small>pasar global</small></div>
         <div class="rail"><b>E-wallet</b><small>PSP berlisensi</small></div>
         <div class="rail"><b>QRIS</b><small>nanti</small></div>
-        <div class="rail"><b>USDC</b><small>luar negeri</small></div>
       </div>
     </div>
   </div>
@@ -680,6 +706,27 @@
         <li><b>Log tidak bisa diubah diam-diam</b><span>log berantai hash, dan hash-nya <a href="https://sepolia.basescan.org/tx/0xb08327c4e42a453511991f405c6e28489689d2b300985e2e184de0465063d72b" target="_blank" rel="noopener">dicatat on-chain</a></span></li>
       </ul>
     </div>
+    <div class="box runlocal reveal">
+      <div class="rl-head">
+        <span class="eyebrow">Coba di laptopmu</span>
+        <h3>Clone repo, jalankan, lalu buka demonya</h3>
+        <p class="note">Tombol di bawah hanya berfungsi kalau servernya sudah jalan di laptopmu. Butuh Node 22 dan <code>OPENROUTER_API_KEY</code> di <code>.env</code>. Panduan lengkap ada di README.</p>
+      </div>
+<pre class="cfg">git clone https://github.com/mkholidkamali/poc-pacta
+cd poc-pacta
+cp .env.example .env    <span class="c"># isi OPENROUTER_API_KEY</span>
+
+<span class="c"># terminal 1: POC 1 (vault on-chain)</span>
+cd agent; npm install; npm run web
+
+<span class="c"># terminal 2: POC 2 (jalur rupiah)</span>
+cd mcp; npm install; npm run web</pre>
+      <div class="runbtns">
+        <a class="btn" href="http://localhost:3000" target="_blank" rel="noopener">Buka POC 1 · localhost:3000</a>
+        <a class="btn" href="http://localhost:3001" target="_blank" rel="noopener">Buka POC 2 · localhost:3001</a>
+        <a class="btn white" href="http://localhost:3001/presentasi" target="_blank" rel="noopener">Halaman ini · /presentasi</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -689,19 +736,52 @@
     <div class="sec-head reveal">
       <span class="eyebrow">Bab 4 · Temuan riset</span>
       <h2>Riset mengubah rencana kita</h2>
-      <p>Rencana awal: vault USDC on-chain untuk agent. Riset dari meja (29 Nov 2026, sumber publik) menemukan lima hal, dan dua di antaranya memaksa kita belok.</p>
+      <p>Rencana awal: vault USDC on-chain untuk agent. Riset dari meja (29 Nov 2026, sumber publik) menemukan tiga hal yang berlaku di mana pun. Sisanya tergantung pasar yang kita kejar, dan pasarnya belum diputuskan.</p>
     </div>
-    <div class="finds">
-      <div class="box find reveal"><span class="fnum" aria-hidden="true">1</span><h3>Fitur pagarnya sudah jadi komoditas</h3><p>Limit, allowlist, pause, kartu sekali pakai, MCP, sampai vault on-chain sudah ditawarkan Stripe, Coinbase, Circle, Crossmint, Safe, dan Ramp. Sering gratis.</p><span class="tag bad">Berat untuk kita</span></div>
-      <div class="box find reveal"><span class="fnum" aria-hidden="true">2</span><h3>Rasa sakitnya nyata</h3><p>Agent kehilangan $47 ribu sampai $441 ribu per kasus, dan tagihan cloud membengkak karena loop. Penyebabnya otorisasi yang gagal, bukan kunci yang dicuri.</p><span class="tag done">Mendukung</span></div>
-      <div class="box find reveal"><span class="fnum" aria-hidden="true">3</span><h3>Volume pembayaran agent masih kecil</h3><p>Belanja agent yang benar-benar terverifikasi di x402 hanya sekitar $5–11 ribu per bulan. Belum ada bukti orang membayar untuk lapisan aturan yang berdiri sendiri.</p><span class="tag warn">Waspada</span></div>
-      <div class="box find reveal"><span class="fnum" aria-hidden="true">4</span><h3>Di Indonesia, stablecoin tidak boleh untuk membayar</h3><p>UU Mata Uang Pasal 21, PBI 10/2025 Pasal 119, dan UU P2SK Pasal 213. Aturan stablecoin OJK baru ditargetkan sekitar Januari 2027.</p><span class="tag bad">Rencana USDC gugur</span></div>
-      <div class="box find star reveal"><span class="fnum" aria-hidden="true">5</span><h3>Celah yang masih terbuka: kontrol lewat API di jalur rupiah</h3><p>Xendit dan Midtrans punya approval bertingkat, tapi hanya di dashboard untuk manusia. Belum ada mesin aturan yang bisa dipanggil agent lewat API. Ramp tidak hadir di Indonesia.</p><span class="tag now">Peluang kita</span></div>
+    <span class="eyebrow fgroup">Berlaku di semua pasar</span>
+    <div class="finds reveal">
+        <div class="box find"><span class="fnum" aria-hidden="true">1</span><h3>Fitur pagarnya sudah jadi komoditas</h3><p>Limit, allowlist, pause, kartu sekali pakai, MCP, sampai vault on-chain sudah ditawarkan Stripe, Coinbase, Circle, Crossmint, Safe, dan Ramp. Sering gratis.</p><span class="tag bad">Berat untuk kita</span></div>
+        <div class="box find"><span class="fnum" aria-hidden="true">2</span><h3>Rasa sakitnya nyata</h3><p>Agent kehilangan $47 ribu sampai $441 ribu per kasus, dan tagihan cloud membengkak karena loop. Penyebabnya otorisasi yang gagal, bukan kunci yang dicuri.</p><span class="tag done">Mendukung</span></div>
+        <div class="box find"><span class="fnum" aria-hidden="true">3</span><h3>Volume pembayaran agent masih kecil</h3><p>Belanja agent yang benar-benar terverifikasi di x402 hanya sekitar $5–11 ribu per bulan. Belum ada bukti orang membayar untuk lapisan aturan yang berdiri sendiri.</p><span class="tag warn">Waspada</span></div>
     </div>
-    <div class="box pivot reveal">
-      <div><span class="eyebrow">Sebelum riset</span><p class="was"><b>USDC on-chain</b> sebagai jalur pertama, dengan vault di Base.</p></div>
-      <div class="pv-arrow" aria-hidden="true">→</div>
-      <div><span class="eyebrow">Sesudah riset (keputusan G7)</span><p><b>Rupiah dulu.</b> Pagar aturan di depan API payout PSP berlisensi (transfer bank, e-wallet). Blockchain hanya untuk bukti audit. USDC untuk pihak di luar negeri.</p></div>
+    <div class="mkt reveal">
+      <span class="eyebrow fgroup">Lalu, tergantung target pasarnya</span>
+      <div class="utabs" role="tablist" aria-label="Target pasar">
+        <button class="utab" type="button" role="tab" id="mt-0" aria-controls="mp-0" aria-selected="true">Pasar Indonesia</button>
+        <button class="utab" type="button" role="tab" id="mt-1" aria-controls="mp-1" aria-selected="false" tabindex="-1">Pasar global</button>
+      </div>
+      <div class="mpanel" role="tabpanel" id="mp-0" aria-labelledby="mt-0">
+        <div class="finds two">
+        <div class="box find"><span class="fnum" aria-hidden="true">4</span><h3>Stablecoin tidak boleh untuk membayar</h3><p>UU Mata Uang Pasal 21, PBI 10/2025 Pasal 119, dan UU P2SK Pasal 213. Aturan stablecoin OJK baru ditargetkan sekitar Januari 2027.</p><span class="tag bad">USDC tidak bisa di sini</span></div>
+        <div class="box find star"><span class="fnum" aria-hidden="true">5</span><h3>Celahnya: kontrol lewat API di jalur rupiah</h3><p>Xendit dan Midtrans punya approval bertingkat, tapi hanya di dashboard untuk manusia. Belum ada mesin aturan yang bisa dipanggil agent lewat API. Ramp tidak hadir di Indonesia.</p><span class="tag now">Peluang</span></div>
+        </div>
+        <div class="box mconc">
+          <dl class="ufacts">
+            <dt>Jalur pertama</dt><dd>Rupiah lewat API payout PSP berlisensi (Xendit, Flip, DOKU). Blockchain hanya untuk bukti audit.</dd>
+            <dt>Pembeli pertama</dt><dd>Platform agent lokal (Kata.ai, Qiscus) dan bisnis yang mengotomasi pembayaran vendor.</dd>
+            <dt>Pesaing</dt><dd>Kontrol di dashboard PSP dan bank, yang tidak dibuat untuk agent. Pemain besar belum hadir.</dd>
+            <dt>Risiko</dt><dd>Status hukum (Penyelenggara Penunjang) perlu konsultan. PSP bisa membuat kontrol sendiri.</dd>
+            <dt>Bukti</dt><dd>POC 2 (MCP di depan payout rupiah)</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="mpanel" role="tabpanel" id="mp-1" aria-labelledby="mt-1" hidden>
+        <div class="finds">
+        <div class="box find"><span class="fnum" aria-hidden="true">4</span><h3>USDC dan x402 sudah boleh dan sudah jalan</h3><p>Di AS, x402 dari Coinbase sudah GA (Feb 2026). Singapura sedang mengesahkan kerangka stablecoin MAS, dan StraitsX mendukung x402. Di Filipina, Coins.ph menerima USDC lewat QRPh.</p><span class="tag done">Jalur terbuka</span></div>
+        <div class="box find"><span class="fnum" aria-hidden="true">5</span><h3>Tapi pesaingnya besar dan gratis</h3><p>Coinbase, Circle, Stripe (Privy), Crossmint, dan Ramp memberi limit dan allowlist gratis. Crossmint menjual SDK white-label ke platform agent, persis rencana kita.</p><span class="tag bad">Ramai</span></div>
+        <div class="box find star"><span class="fnum" aria-hidden="true">6</span><h3>Celahnya: netral lintas jalur, dan log yang bisa diaudit</h3><p>Pemain besar mengunci aturan ke jalur miliknya sendiri. Rain sudah lintas jalur, tapi hanya jalur Rain. Satu aturan untuk kartu, bank, dan USDC, dengan log yang bisa diaudit pihak luar, belum ada. Celah ini makin sempit.</p><span class="tag now">Peluang, tapi sempit</span></div>
+        </div>
+        <div class="box mconc">
+          <dl class="ufacts">
+            <dt>Jalur pertama</dt><dd>USDC/x402 untuk bayar API dan vendor, lalu kartu lewat penerbit.</dd>
+            <dt>Pembeli pertama</dt><dd>Platform agent di Singapura dan AS, dan perusahaan kripto.</dd>
+            <dt>Pesaing</dt><dd>Coinbase, Circle, Stripe, Crossmint, Ramp. Kontrol dasarnya gratis.</dd>
+            <dt>Risiko</dt><dd>Volume pembayaran agent masih kecil. Kita harus menang di netral, audit, dan intel ancaman, bukan di fitur pagar.</dd>
+            <dt>Bukti</dt><dd>POC 1 (vault on-chain di Base Sepolia)</dd>
+          </dl>
+        </div>
+      </div>
+      <p class="both"><b>Bisa juga keduanya:</b> rupiah untuk Indonesia, USDC untuk global, dengan satu aturan dan satu log. Justru ini yang membuat PACTA netral. Diputuskan di diskusi tim.</p>
     </div>
     <p class="note reveal">Sumber lengkap di <a href="https://github.com/mkholidkamali/poc-pacta/blob/main/RESEARCH.md" target="_blank" rel="noopener">RESEARCH.md</a>. Sebagian besar klaim fitur berasal dari dokumen vendor sendiri. Ini bukan nasihat hukum.</p>
   </div>
@@ -746,8 +826,8 @@
             <tr><td>Jalur</td><td>Hanya di dalam akun Ramp</td><td>Netral: banyak jalur, Ramp bisa jadi salah satunya</td></tr>
             <tr><td>Siapa yang menegakkan aturan</td><td>Sistem Ramp</td><td>Server PACTA. Hash setiap keputusan dicatat on-chain, jadi bisa diaudit siapa pun</td></tr>
             <tr><td>Dana</td><td>Kredit dari Ramp</td><td>Tidak memegang dana. Uang tetap di saldo PSP milik perusahaan</td></tr>
-            <tr><td>Pasar</td><td>Perusahaan di AS</td><td>Indonesia dulu, lewat jalur rupiah</td></tr>
-            <tr><td>Jalur rupiah (bank, e-wallet)</td><td>Tidak hadir di Indonesia</td><td>Jalur pertama</td></tr>
+            <tr><td>Pasar</td><td>Perusahaan di AS</td><td>Indonesia (rupiah) dan global (USDC), dengan satu aturan</td></tr>
+            <tr><td>Jalur rupiah (bank, e-wallet)</td><td>Tidak hadir di Indonesia</td><td>Jalur pertama untuk Indonesia</td></tr>
           </tbody>
         </table>
       </div>
@@ -765,7 +845,7 @@
           <tr><td>Akses lewat MCP / CLI</td><td>MCP dan CLI untuk agent</td><td>PACTA MCP dengan 4 tool</td><td><span class="tag done">Punya</span></td></tr>
           <tr><td>Kartu sekali pakai, terkunci ke merchant + jumlah</td><td>Kartu virtual per tugas</td><td><code>pacta_pay</code> hanya ke penerima terdaftar. Rekening diambil dari daftar finance, bukan dari agent</td><td><span class="tag done">Punya</span></td></tr>
           <tr><td>Satu kunci per agent, terikat manusia sponsor</td><td>Ada</td><td>POC: satu kunci untuk semua agent. Per agent di D0</td><td><span class="tag later">Belum</span></td></tr>
-          <tr><td>x402 (bayar API per panggilan)</td><td>Alpha</td><td>USDC/x402 untuk pihak di luar negeri</td><td><span class="tag later">Belum</span></td></tr>
+          <tr><td>x402 (bayar API per panggilan)</td><td>Alpha</td><td>USDC/x402 untuk pasar global. Vault on-chain-nya sudah ada di POC 1</td><td><span class="tag later">Belum</span></td></tr>
           <tr class="grp"><td colspan="4">Kontrol pengeluaran</td></tr>
           <tr><td>Limit</td><td>Per kartu, per periode</td><td>Per transaksi, per hari, dan per penerima per hari</td><td><span class="tag done">Punya</span></td></tr>
           <tr><td>Kunci vendor</td><td>Per kartu</td><td>Allowlist penerima dari finance</td><td><span class="tag done">Punya</span></td></tr>
@@ -784,7 +864,7 @@
         </tbody>
       </table>
       </div>
-      <p class="rf-foot"><b>Intinya:</b> kita tidak melawan Ramp sebagai aplikasi finance. Kita ambil satu potongnya (Ramp for Agents dan kontrolnya), bawa ke jalur rupiah yang tidak mereka sentuh, dan buat netral.</p>
+      <p class="rf-foot"><b>Intinya:</b> kita tidak melawan Ramp sebagai aplikasi finance. Kita ambil satu potongnya (Ramp for Agents dan kontrolnya), bawa ke jalur yang tidak mereka sentuh (rupiah, dan USDC di luar ekosistem mereka), lalu buat netral.</p>
     </div>
   </div>
 </section>
@@ -816,15 +896,50 @@
       <div class="zone">
         <span class="tag">Jalur pembayaran</span>
         <div class="map-row four">
-          <div class="node vault"><b>Payout rupiah</b><small>Transfer bank dan e-wallet lewat API PSP berlisensi (Xendit, Flip, DOKU).</small><span class="tag done">Jalur pertama · POC 2</span></div>
-          <div class="node"><b>QRIS</b><small>Lewat mitra issuer e-wallet atau bank.</small><span class="tag later">Nanti</span></div>
+          <div class="node vault"><b>Payout rupiah</b><small>Transfer bank dan e-wallet lewat API PSP berlisensi (Xendit, Flip, DOKU).</small><span class="tag done">Jalur Indonesia · POC 2</span></div>
+          <div class="node vault"><b>USDC / x402</b><small>Untuk pasar global: bayar API per panggilan dan vendor luar negeri. Vault on-chain-nya sudah terbukti di POC 1. Di Indonesia tidak boleh untuk membayar.</small><span class="tag done">Jalur global · POC 1</span></div>
           <div class="node"><b>Kartu</b><small>Lewat penerbit kartu, termasuk Ramp. Untuk vendor SaaS luar negeri.</small><span class="tag later">Nanti</span></div>
-          <div class="node"><b>USDC / x402</b><small>Untuk pihak di luar Indonesia. Di Indonesia, stablecoin tidak boleh untuk membayar.</small><span class="tag later">Luar negeri</span></div>
+          <div class="node"><b>QRIS</b><small>Lewat mitra issuer e-wallet atau bank.</small><span class="tag later">Nanti</span></div>
         </div>
       </div>
       <div class="arrow" aria-hidden="true">↓</div>
       <div class="node"><b>Penerima</b><small>Penyedia API, SaaS, supplier, dan vendor yang sudah disetujui.</small></div>
       <p class="note"><b>Di POC 2</b>, MCP memanggil API Xendit langsung dari laptop. <b>Di produk</b>: MCP atau SDK → API PACTA (di-hosting) → pagar aturan → API payout PSP → bank penerima. Uangnya rupiah dari saldo PSP milik perusahaan. Hash setiap keputusan dicatat on-chain sebagai bukti audit, bukan untuk membayar.</p>
+    </div>
+    <div class="box chain reveal">
+      <div class="tools-head"><h3>Blockchain dipakai di mana?</h3><p class="note">Dua peran. Sisanya sengaja tidak memakai blockchain.</p></div>
+      <div class="chain-grid">
+        <div class="cuse">
+          <span class="tag">POC 1 · jalur USDC</span>
+          <h4>1. Untuk membayar</h4>
+          <p>Uangnya (USDC uji) ada di smart contract vault di Base Sepolia. Kontrak itu sendiri yang memeriksa aturan, jadi tidak ada server yang bisa dibujuk atau dibobol. Pembayaran yang ditolak tetap tercatat sebagai transaksi gagal.</p>
+          <p class="note">Jalur untuk pasar global. Di Indonesia, stablecoin tidak boleh untuk membayar.</p>
+        </div>
+        <div class="cuse">
+          <span class="tag">POC 2 · semua jalur</span>
+          <h4>2. Untuk bukti audit</h4>
+          <p>Uangnya rupiah lewat Xendit. Setiap keputusan PACTA (lolos, tolak, approve, veto) masuk ke log berantai: tiap entri menyimpan hash entri sebelumnya. Hash terbaru dikirim ke Base Sepolia sebagai transaksi 0 ETH. Kalau log diubah diam-diam, rantainya putus dan hash-nya tidak cocok dengan yang on-chain.</p>
+          <p class="note">Hanya pencatatan, bukan pembayaran. Aktif kalau <code>ANCHOR=1</code>. Di produk: satu Merkle root per jam, bukan satu transaksi per keputusan. <a href="https://sepolia.basescan.org/tx/0xb08327c4e42a453511991f405c6e28489689d2b300985e2e184de0465063d72b" target="_blank" rel="noopener">Contoh tx sungguhan</a></p>
+        </div>
+        <div class="cuse no">
+          <span class="tag">Sengaja tidak</span>
+          <h4>Tidak untuk ini</h4>
+          <ul>
+            <li>Menyimpan rupiah</li>
+            <li>Menyimpan data pribadi atau nomor rekening (hanya hash)</li>
+            <li>Menjalankan aturan jalur rupiah (itu server PACTA)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="chainsim">
+        <div class="demo-label"><span class="eyebrow">Coba: ubah log diam-diam</span><span class="tag">Simulasi, hash disingkat</span></div>
+        <div class="links" id="chain" aria-live="polite"></div>
+        <div class="controls">
+          <button class="btn sm red" type="button" data-chain="tamper">Ubah entri #2 jadi LOLOS</button>
+          <button class="btn sm white" type="button" data-chain="reset">Kembalikan</button>
+        </div>
+        <p class="note" id="chain-msg"></p>
+      </div>
     </div>
     <div class="own-tools">
       <div class="box own reveal">
@@ -1089,11 +1204,11 @@ if (hasil.status === "DITOLAK") {
     <div class="sec-head reveal">
       <span class="eyebrow">Bab 8 · Untuk siapa dulu</span>
       <h2>Empat use case</h2>
-      <p>Aturan menempel ke uang, bukan ke AI. Kita mulai dari use case yang tidak dikuasai Ramp, dan melepas yang sudah jadi wilayah mereka. Urutan bangun: payout vendor lewat MCP (sudah, POC 2), lalu API/SDK dan dashboard minimal untuk pilot.</p>
+      <p>Aturan menempel ke uang, bukan ke AI. Kita mulai dari use case yang tidak dikuasai Ramp, dan melepas yang sudah jadi wilayah mereka. Urutan bangun tergantung pasar: untuk Indonesia, payout vendor lewat MCP (sudah, POC 2); untuk global, bayar API lewat USDC (vault sudah ada di POC 1). Setelah itu API/SDK dan dashboard minimal untuk pilot.</p>
     </div>
     <div class="ucs">
       <div class="box uc star reveal">
-        <span class="tag now">Mulai dari sini</span>
+        <span class="tag now">Mulai dari sini · Indonesia</span>
         <h3>Payout vendor dan supplier di Indonesia</h3>
         <dl>
           <dt>Agent</dt><dd>membayar invoice supplier dan vendor lewat transfer bank atau e-wallet</dd>
@@ -1113,12 +1228,12 @@ if (hasil.status === "DITOLAK") {
         </dl>
       </div>
       <div class="box uc reveal">
-        <span class="tag later">Luar negeri saja</span>
+        <span class="tag now">Mulai dari sini · global</span>
         <h3>Bayar API / data per pemakaian</h3>
         <dl>
           <dt>Agent</dt><dd>membayar per panggilan API lewat USDC dan x402</dd>
           <dt>Risiko</dt><dd>API nakal yang membalas “bayar lagi ke alamat ini”, loop tanpa akhir</dd>
-          <dt>Kenapa bukan pertama</dt><dd>stablecoin tidak boleh untuk membayar di Indonesia, volume nyatanya masih kecil, dan Coinbase serta Circle sudah memberi kontrolnya gratis</dd>
+          <dt>Catatan</dt><dd>jalur utama kalau kita mengejar pasar global. Di Indonesia stablecoin tidak boleh untuk membayar. Volumenya masih kecil, dan Coinbase serta Circle sudah memberi kontrol dasar gratis, jadi kita harus menang di netral dan audit</dd>
         </dl>
       </div>
       <div class="box uc reveal">
@@ -1203,7 +1318,7 @@ if (hasil.status === "DITOLAK") {
             <div>
               <div class="meta"><span class="tag done">Selesai</span><span class="tag">Fase 1</span></div>
               <h3>Riset, positioning, dan POC 2</h3>
-              <p>Riset dari meja menggantikan wawancara ✅. Positioning diputuskan ✅: jalur rupiah dulu, karena stablecoin tidak boleh dipakai untuk membayar di Indonesia. POC 2 selesai ✅: PACTA MCP di depan API payout, diuji dengan agent sungguhan.</p>
+              <p>Riset dari meja menggantikan wawancara ✅. Positioning sementara ✅: jalur rupiah untuk Indonesia, karena stablecoin tidak boleh dipakai untuk membayar di sini. Pasar global (USDC) dibahas ulang di diskusi tim. POC 2 selesai ✅: PACTA MCP di depan API payout, diuji dengan agent sungguhan.</p>
             </div>
             <div>
               <ul>
@@ -1258,7 +1373,7 @@ if (hasil.status === "DITOLAK") {
             <div>
               <div class="meta"><span class="tag later">Setelah G9</span><span class="tag">Fase 2 · 2–4 minggu</span></div>
               <h3>D0: siap untuk pilot</h3>
-              <p>Dibangun hanya kalau ada calon pilot yang mau, dan dibentuk sesuai kebutuhan mereka. Fokus jalur rupiah. Kontrak vault on-chain menyusul untuk jalur USDC.</p>
+              <p>Dibangun hanya kalau ada calon pilot yang mau, dan dibentuk sesuai kebutuhan mereka. Jalur pertamanya mengikuti pasar yang dipilih: rupiah (lanjut dari POC 2) atau USDC (lanjut dari kontrak POC 1, lihat NEXT.md).</p>
             </div>
             <div>
               <ul>
@@ -1308,7 +1423,7 @@ if (hasil.status === "DITOLAK") {
             <div>
               <ul>
                 <li><b>API <code>pay()</code> yang tidak terikat jalur</b>, sejak hari pertama</li>
-                <li>Jalur pertama: <b>payout rupiah lewat PSP berlisensi</b> (Xendit, lalu Flip atau DOKU). USDC untuk pihak luar negeri menyusul</li>
+                <li>Jalur: <b>payout rupiah lewat PSP berlisensi</b> (Xendit, lalu Flip atau DOKU) untuk Indonesia, dan <b>USDC/x402</b> untuk pasar global</li>
                 <li><b>Bukti audit on-chain</b>: hash setiap keputusan dicatat, bukan dipakai untuk membayar</li>
                 <li><b>SDK + MCP</b> yang bisa dipasang platform AI agent</li>
                 <li><b>Dashboard</b>: aturan dengan bahasa biasa, approve atau veto, satu log audit, alert</li>
@@ -1443,9 +1558,10 @@ if (hasil.status === "DITOLAK") {
       <h2>Ramp membuktikan pasarnya nyata. Kita menang jadi <span class="mark">lapisan netralnya</span>.</h2>
     </div>
     <ol class="reveal">
-      <li>Demo POC 2 ke 2–3 calon pilot (Kata.ai, Qiscus, Mekari)</li>
+      <li>Putuskan target pasar: Indonesia, global, atau keduanya</li>
+      <li>Demo POC 1 dan 2 ke 2–3 calon pilot</li>
       <li>Isi key Xendit mode uji, coba transfer sungguhan</li>
-      <li>Tanya konsultan hukum soal status Penyelenggara Penunjang</li>
+      <li>Kalau Indonesia: tanya konsultan hukum soal status Penyelenggara Penunjang</li>
       <li>Putuskan G9: bangun D0 hanya kalau ada yang mau pilot</li>
     </ol>
   </div>
@@ -1494,6 +1610,34 @@ if ("IntersectionObserver" in window && !reduce) {
     else io.observe(el);
   });
 }
+
+/* ---------- simulasi log berantai hash ---------- */
+// Hash pendek (FNV-1a) hanya untuk ilustrasi. POC 2 memakai sha256 penuh.
+const fnv = (s) => { let x = 0x811c9dc5; for (const c of s) { x ^= c.charCodeAt(0); x = Math.imul(x, 0x01000193) >>> 0; } return x.toString(16).padStart(8, "0"); };
+const CHAIN0 = [["Bayar Kopi Jaya Rp 6,5 jt","LOLOS"],["Rp 85 jt ke rekening baru","DITOLAK"],["Susu Segar Rp 8 jt","DITAHAN"],["Finance veto Susu Segar","VETO"]];
+const chainStored = [];
+CHAIN0.reduce((prev, [t, s], i) => { const hash = fnv(prev + t + s); chainStored.push({ prev, hash }); return hash; }, "00000000");
+const chainAnchor = chainStored.at(-1).hash;
+function renderChain(entries) {
+  let broken = 0;
+  const cells = entries.map(([t, s], i) => {
+    const now = fnv(chainStored[i].prev + t + s);
+    if (!broken && now !== chainStored[i].hash) broken = i + 1;
+    const bad = broken && i + 1 >= broken;
+    return `<div class="lk${bad ? " bad" : ""}"><b>#${i + 1} · ${esc(s)}</b><span>${esc(t)}</span><span class="hx">sebelumnya ${chainStored[i].prev}</span><span class="hx">hash ${now}</span></div>`;
+  });
+  const last = fnv(chainStored.at(-1).prev + entries.at(-1).join(""));
+  const tail = broken ? "tidak cocok" : "cocok";
+  cells.push(`<div class="lk anchor"><b>On-chain</b><span>hash terakhir yang dicatat</span><span class="hx">${chainAnchor}</span><span class="hx">log sekarang: ${tail}</span></div>`);
+  $("#chain").innerHTML = cells.join("");
+  $("#chain-msg").textContent = broken
+    ? `Rantai putus di entri #${broken}: hash-nya tidak sama dengan yang disimpan entri berikutnya, dan tidak cocok dengan yang dicatat on-chain. Perubahan langsung ketahuan.`
+    : "Log utuh: setiap entri menyimpan hash entri sebelumnya, dan hash terakhir sama dengan yang dicatat on-chain.";
+}
+renderChain(CHAIN0);
+$$("[data-chain]").forEach((b) => b.addEventListener("click", () => {
+  renderChain(b.dataset.chain === "tamper" ? CHAIN0.map((e, i) => (i === 1 ? [e[0], "LOLOS"] : e)) : CHAIN0);
+}));
 
 /* ---------- roadmap: fase aktif mengikuti scroll ---------- */
 // Dihitung dari posisi, bukan IntersectionObserver: di dalam iframe (artifact) rootMargin diabaikan,

@@ -31,6 +31,8 @@ Diputuskan setelah riset di [RESEARCH.md](RESEARCH.md). Kalau bagian lain di dok
 | **USDC / x402** | Bukan jalur pertama. Untuk pihak di luar Indonesia, atau dibuka lagi setelah POJK stablecoin terbit (target Jan 2027). Di Indonesia, stablecoin tidak boleh dipakai untuk membayar. |
 | **Yang sengaja tidak dikejar** | Kartu korporat di AS (wilayah Ramp), dan fitur aturan yang sudah gratis di Stripe, Coinbase, atau Circle untuk jalur kripto. |
 
+> **Update 1 Des 2026: target pasar dibuka lagi.** Pasar global juga dipertimbangkan, jadi **USDC/x402 diposisikan sebagai jalur kedua untuk pasar global**, bukan dibuang. Pilihannya: Indonesia (rupiah), global (USDC/x402 + kartu), atau keduanya dengan satu aturan dan satu log. Diputuskan di diskusi tim. Perbandingan kedua pasar ada di bab "Temuan riset" di [docs/roadmap.html](docs/roadmap.html).
+
 ---
 
 ## Contoh kasus: jaringan kafe "Kopi Nusantara"

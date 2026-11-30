@@ -4,6 +4,34 @@
 
 Proof of concept PACTA: lapisan aturan uang untuk AI agent. Berjalan di **Base Sepolia** (testnet). Semua uang di sini palsu.
 
+## Mulai cepat (5 menit)
+
+Butuh Node 22+ dan API key [OpenRouter](https://openrouter.ai) untuk chat agent.
+
+```powershell
+git clone https://github.com/mkholidkamali/poc-pacta
+cd poc-pacta
+cp .env.example .env       # isi OPENROUTER_API_KEY
+```
+
+Terminal 1, POC 1 (vault on-chain):
+```powershell
+cd agent; npm install; npm run web
+```
+
+Terminal 2, POC 2 (PACTA MCP di jalur rupiah):
+```powershell
+cd mcp; npm install; npm run web
+```
+
+| Buka | Isinya |
+|---|---|
+| http://localhost:3001/presentasi | Halaman presentasi 11 bab (juga ada di `localhost:3000/presentasi`) |
+| http://localhost:3000 | Demo POC 1: agent dibujuk, vault on-chain menolak |
+| http://localhost:3001 | Demo POC 2: agent sungguhan + panel finance |
+
+Naskah demo dan walkthrough presentasi ada di [DEMO.md](DEMO.md). Kalau memakai AI coding assistant, konteks lengkap proyek ada di [CLAUDE.md](CLAUDE.md).
+
 ---
 
 ## Masalahnya

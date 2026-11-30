@@ -132,6 +132,10 @@ createServer(async (req, res) => {
       res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
       return res.end(readFileSync(HTML));
     }
+    if (req.method === "GET" && req.url === "/presentasi") {
+      res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+      return res.end(readFileSync(new URL("../docs/roadmap.html", import.meta.url)));
+    }
     if (req.method === "GET" && req.url === "/api/state") return json(res, 200, state());
 
     if (req.method === "POST" && req.url === "/api/chat") {
