@@ -19,3 +19,6 @@ node_modules/
 
 # Claude Code local config
 .claude/
+
+# Data runtime POC 2 (state + log audit lokal)
+mcp/data/

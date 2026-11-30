@@ -93,7 +93,7 @@ flowchart LR
 |---|---|---|---|
 | **G6 Riset mendalam** | 3 riset paralel menggantikan wawancara: (a) peta pesaing global, (b) bukti permintaan, (c) pasar dan regulasi Indonesia/SEA | ada [RESEARCH.md](RESEARCH.md) dengan sumber bertanggal untuk setiap klaim | ✅ 29 Nov 2026 |
 | **G7 Positioning final** | satu kalimat produk, siapa pembeli pertama, pasar pertama, jalur pembayaran pertama | PRODUCT.md dan halaman roadmap memakai keputusan yang sama | ✅ 29 Nov 2026: jalur rupiah dulu (lihat "Keputusan positioning" di [PRODUCT.md](PRODUCT.md)) |
-| **G8 POC 2: PACTA MCP** | membungkus `pay()` dari POC jadi MCP server. Usulan baru: aturan PACTA di depan API disbursement Xendit (mode uji), bukan USDC | dari Claude Desktop: pembayaran sah **lolos**, pembayaran di luar aturan **ditolak** | ⬜ |
+| **G8 POC 2: PACTA MCP** | membungkus `pay()` dari POC jadi MCP server. Usulan baru: aturan PACTA di depan API disbursement Xendit (mode uji), bukan USDC | dari Claude Desktop: pembayaran sah **lolos**, pembayaran di luar aturan **ditolak** | ✅ 30 Nov 2026: `mcp/` — 9 test aturan, uji end-to-end lewat protokol MCP, bukti audit on-chain ([tx](https://sepolia.basescan.org/tx/0xb08327c4e42a453511991f405c6e28489689d2b300985e2e184de0465063d72b)). Xendit nyata belum diuji (butuh key mode uji) |
 | **G9 Gerbang keputusan** | lanjut ke kontrak D0, pivot, atau berhenti | keputusan tertulis berdasarkan kriteria di bawah | 🟡 penilaian awal di bawah |
 
 ### Kriteria gerbang G9 (pengganti wawancara)

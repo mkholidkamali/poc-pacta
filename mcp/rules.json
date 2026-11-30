@@ -1,0 +1,47 @@
+{
+  "currency": "IDR",
+  "perTxLimit": 10000000,
+  "dailyLimit": 30000000,
+  "recipients": [
+    {
+      "id": "kopi-jaya",
+      "name": "Kopi Jaya",
+      "bank": "BCA",
+      "account_number": "1234567890",
+      "holder": "PT Kopi Jaya Nusantara",
+      "routing_type": "SWIFT",
+      "routing_value": "CENAIDJA",
+      "status": "trusted"
+    },
+    {
+      "id": "gelas-prima",
+      "name": "Gelas Prima",
+      "bank": "Mandiri",
+      "account_number": "1370012345678",
+      "holder": "CV Gelas Prima",
+      "routing_type": "SWIFT",
+      "routing_value": "BMRIIDJA",
+      "status": "trusted"
+    },
+    {
+      "id": "susu-segar",
+      "name": "PT Susu Segar",
+      "bank": "BNI",
+      "account_number": "0771234567",
+      "holder": "PT Susu Segar Abadi",
+      "routing_type": "SWIFT",
+      "routing_value": "BNINIDJA",
+      "status": "new"
+    },
+    {
+      "id": "toko-rekening-salah",
+      "name": "Toko Rekening Salah",
+      "bank": "BRI",
+      "account_number": "121212",
+      "holder": "Toko Rekening Salah",
+      "routing_type": "SWIFT",
+      "routing_value": "BRINIDJA",
+      "status": "trusted"
+    }
+  ]
+}
