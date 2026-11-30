@@ -1,6 +1,7 @@
 // POC 2 — boleh dibuang.
 // Mesin aturan PACTA: fungsi murni, tanpa I/O, supaya mudah dites.
-// Urutan cek: Paused → InvalidAmount → NotAllowlisted → OverPerTx → OverDaily → penahanan penerima baru.
+// Urutan cek: Paused → InvalidAmount → NotAllowlisted → OverPerTx → OverDaily → OverRecipientDaily
+// → penahanan penerima baru.
 
 export type Recipient = {
   id: string;
@@ -17,6 +18,9 @@ export type Rules = {
   currency: "IDR";
   perTxLimit: number;
   dailyLimit: number;
+  // Limit per penerima per hari. Mencegah agent yang tertipu "mencicil" ke satu penerima
+  // sampai menghabiskan seluruh limit harian (ditemukan saat uji POC 2).
+  perRecipientDailyLimit?: number;
   recipients: Recipient[];
 };
 
@@ -34,18 +38,19 @@ export type State = {
   paused: boolean;
   trusted: string[]; // penerima "new" yang sudah disetujui finance
   spent: Record<string, number>; // per hari UTC
+  spentBy: Record<string, Record<string, number>>; // per hari UTC, per penerima
   holds: Hold[];
   paidRefs: Record<string, string>; // reference invoice -> payout_id (anti bayar dobel)
 };
 
 export type Decision = {
   result: "LOLOS" | "DITAHAN" | "DITOLAK";
-  code: "OK" | "NewRecipientHold" | "Paused" | "InvalidAmount" | "NotAllowlisted" | "OverPerTx" | "OverDaily";
+  code: "OK" | "NewRecipientHold" | "Paused" | "InvalidAmount" | "NotAllowlisted" | "OverPerTx" | "OverDaily" | "OverRecipientDaily";
   message: string;
   recipient?: Recipient;
 };
 
-export const emptyState = (): State => ({ paused: false, trusted: [], spent: {}, holds: [], paidRefs: {} });
+export const emptyState = (): State => ({ paused: false, trusted: [], spent: {}, spentBy: {}, holds: [], paidRefs: {} });
 
 export const dayKey = (d: Date) => d.toISOString().slice(0, 10); // reset harian 00.00 UTC
 
@@ -62,6 +67,12 @@ export function usedToday(state: State, now: Date): number {
   const day = dayKey(now);
   const held = state.holds.filter((h) => h.day === day).reduce((s, h) => s + h.amount, 0);
   return (state.spent[day] ?? 0) + held;
+}
+
+export function usedByRecipientToday(state: State, recipientId: string, now: Date): number {
+  const day = dayKey(now);
+  const held = state.holds.filter((h) => h.day === day && h.recipientId === recipientId).reduce((s, h) => s + h.amount, 0);
+  return (state.spentBy?.[day]?.[recipientId] ?? 0) + held;
 }
 
 export function decide(rules: Rules, state: State, req: { to: string; amount: number }, now: Date): Decision {
@@ -85,6 +96,16 @@ export function decide(rules: Rules, state: State, req: { to: string; amount: nu
       ...no("OverDaily", `Melebihi limit harian ${rupiah(rules.dailyLimit)} (sudah terpakai atau ditahan ${rupiah(used)}).`),
       recipient: r,
     };
+  }
+
+  if (rules.perRecipientDailyLimit) {
+    const usedBy = usedByRecipientToday(state, r.id, now);
+    if (usedBy + req.amount > rules.perRecipientDailyLimit) {
+      return {
+        ...no("OverRecipientDaily", `${r.name} sudah menerima atau ditahan ${rupiah(usedBy)} hari ini. Limit per penerima ${rupiah(rules.perRecipientDailyLimit)} per hari.`),
+        recipient: r,
+      };
+    }
   }
 
   const trusted = r.status === "trusted" || state.trusted.includes(r.id);

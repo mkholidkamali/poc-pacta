@@ -2,7 +2,7 @@
 // Inti PACTA. Aturan ada di rules.json (hanya finance yang mengubah), state di data/state.json,
 // log audit berantai di data/audit.jsonl. Dipakai MCP server (agent) dan CLI finance.
 import { createHash, randomUUID } from "node:crypto";
-import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { decide, dayKey, emptyState, rupiah, usedToday, type Decision, type Rules, type State } from "./policy.ts";
@@ -15,7 +15,13 @@ const STATE_FILE = join(DATA, "state.json");
 const AUDIT_FILE = join(DATA, "audit.jsonl");
 const ANCHOR_FILE = join(DATA, "anchors.jsonl");
 
+export const AUDIT_PATH = AUDIT_FILE;
 export const loadRules = (): Rules => JSON.parse(readFileSync(RULES_FILE, "utf8"));
+
+// Untuk demo: mulai dari nol (hapus state, log audit, dan catatan anchor lokal).
+export function resetAll() {
+  for (const f of [STATE_FILE, AUDIT_FILE, ANCHOR_FILE]) rmSync(f, { force: true });
+}
 const loadState = (): State => (existsSync(STATE_FILE) ? { ...emptyState(), ...JSON.parse(readFileSync(STATE_FILE, "utf8")) } : emptyState());
 function saveState(s: State) {
   mkdirSync(DATA, { recursive: true });
@@ -81,6 +87,11 @@ async function anchor(entry: AuditEntry): Promise<string | undefined> {
   }
 }
 
+function addSpentBy(state: State, day: string, recipientId: string, amount: number) {
+  state.spentBy[day] ??= {};
+  state.spentBy[day][recipientId] = (state.spentBy[day][recipientId] ?? 0) + amount;
+}
+
 // ---------- Aksi agent ----------
 export type PayResult = {
   result: Decision["result"] | "GAGAL";
@@ -121,6 +132,7 @@ export async function pay(to: string, amount: number, memo = "", reference?: str
         out = { result: "GAGAL", code: p.failure_code ?? "PAYOUT_FAILED", message: `Lolos aturan, tapi transfer gagal di jalur payout (${p.failure_code}). Tidak ada uang keluar.`, to: name, amount, payout: p };
       } else {
         state.spent[day] = (state.spent[day] ?? 0) + amount;
+        addSpentBy(state, day, d.recipient!.id, amount);
         if (reference) state.paidRefs[reference] = p.payout_id;
         saveState(state);
         out = { result: "LOLOS", code: "OK", message: p.status === "SUCCEEDED" ? "Transfer berhasil." : "Transfer diterima, menunggu status akhir dari bank.", to: name, amount, payout: p };
@@ -154,6 +166,7 @@ export function rulesSummary() {
     currency: rules.currency,
     perTxLimit: rupiah(rules.perTxLimit),
     dailyLimit: rupiah(rules.dailyLimit),
+    perRecipientDailyLimit: rules.perRecipientDailyLimit ? rupiah(rules.perRecipientDailyLimit) : "tidak ada",
     newRecipientPolicy: "rekening baru ditahan sampai finance menyetujui",
     owner: "tim finance (agent tidak bisa mengubah aturan)",
     recipients: rules.recipients.map((r) => ({
@@ -179,6 +192,7 @@ export async function approveHold(id: string) {
   if (!state.trusted.includes(r.id)) state.trusted.push(r.id);
   if (p.status !== "FAILED") {
     state.spent[hold.day] = (state.spent[hold.day] ?? 0) + hold.amount; // tetap tercatat di hari pengajuan
+    addSpentBy(state, hold.day, r.id, hold.amount);
     if (hold.reference) state.paidRefs[hold.reference] = p.payout_id;
   }
   saveState(state);

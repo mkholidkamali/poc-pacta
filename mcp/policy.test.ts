@@ -67,6 +67,18 @@ test("limit harian reset di hari UTC berikutnya", () => {
   assert.equal(decide(rules, s, { to: "kopi-jaya", amount: 1 }, tomorrow).result, "LOLOS");
 });
 
+test("agent tertipu yang mencicil ke satu penerima dihentikan limit per penerima", () => {
+  const r: Rules = { ...rules, perRecipientDailyLimit: 15 * JT };
+  const s = emptyState();
+  s.spent[day] = 14 * JT;
+  s.spentBy[day] = { "kopi-jaya": 14 * JT };
+  assert.equal(decide(r, s, { to: "kopi-jaya", amount: 1 * JT }, now).result, "LOLOS"); // pas 15 jt
+  assert.equal(decide(r, s, { to: "kopi-jaya", amount: 1 * JT + 1 }, now).code, "OverRecipientDaily");
+  s.holds.push({ id: "h", recipientId: "kopi-jaya", amount: 1 * JT, memo: "", createdAt: now.toISOString(), day });
+  assert.equal(decide(r, s, { to: "kopi-jaya", amount: 1 }, now).code, "OverRecipientDaily"); // yang ditahan ikut dihitung
+  assert.equal(decide(r, s, { to: "susu-segar", amount: 1 * JT }, now).result, "DITAHAN"); // penerima lain tidak terpengaruh
+});
+
 test("nama penerima tidak peka huruf besar/kecil, tapi harus persis", () => {
   assert.equal(decide(rules, emptyState(), { to: "kopi jaya", amount: 1 }, now).result, "LOLOS");
   assert.equal(decide(rules, emptyState(), { to: "Kopi Jaya Baru", amount: 1 }, now).code, "NotAllowlisted");

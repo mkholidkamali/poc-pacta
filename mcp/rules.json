@@ -2,6 +2,7 @@
   "currency": "IDR",
   "perTxLimit": 10000000,
   "dailyLimit": 30000000,
+  "perRecipientDailyLimit": 15000000,
   "recipients": [
     {
       "id": "kopi-jaya",
